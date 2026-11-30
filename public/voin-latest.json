@@ -1,11 +1,11 @@
 {
-  "version": "0.0.11",
-  "notes": "voin 0.0.11\n\n- 녹음 중 실시간 글에서 문장 일부나 여러 문단을 드래그한 뒤 우클릭하면 기존 화자를 지정하거나 새 화자를 추가할 수 있습니다. 저장한 기록에도 지정한 화자가 남습니다.\n- 녹음 기록을 날짜별로 묶고, 상세 화면에서 요약을 바로 복사할 수 있게 했습니다. 설정을 검색한 뒤 세부 화면에서 돌아오면 검색어가 남아 있습니다.",
-  "pub_date": "2026-11-24T00:17:10.686Z",
+  "version": "0.0.12",
+  "notes": "voin 0.0.12\n\n- 녹음을 끝낸 뒤 화자 정리와 요약이 진행되는 동안에도 바로 새 녹음을 시작할 수 있습니다. 앞 기록은 뒤에서 계속 정리되고, 정리가 끝날 때까지 그 기록의 제목·화자 변경과 다시 요약은 잠시 막아 둡니다.\n- 말소리가 불분명한 구간에서 용어 사전 목록이 그대로 받아쓰기 줄로 남던 문제를 고쳤습니다. 용어가 들어간 실제 말은 그대로 남습니다.\n- 막대 왼쪽에 창 닫기(빨강)·최소화(노랑)·확대(초록) 버튼을 넣었습니다. 닫아도 앱은 메뉴 막대에서 계속 실행되고, 확대는 기록·설정 판을 열었을 때 화면 높이로 키웁니다. 윈도우 메뉴와 ⌘M도 추가했고, 창의 최소 폭은 500으로 바뀌었습니다.\n- 녹음이 끝난 뒤 화자 분석·다시 받아쓰기·요약을 바로 할지 고를 수 있습니다. 설정 > 녹음 > '녹음이 끝나면 바로 정리'이며 기본은 꺼짐입니다. 꺼 두면 글과 녹음만 저장되고 목록에 '정리 전'이 붙습니다. 기록을 열어 '정리하기'를 누르면 그때 정리합니다. 회의가 이어질 때 정리하는 동안의 노트북 팬 소리가 다음 녹음에 섞이지 않습니다. 이전처럼 녹음이 끝나자마자 정리하려면 이 설정을 켜세요.\n- ChatGPT(Codex)·Grok 구독 로그인으로 요약할 수 있습니다. 터미널에서 `codex login`이나 `grok login`으로 로그인해 두면 voin이 그 로그인으로 바로 요약합니다. 도구는 설치했지만 로그인하지 않았다면 설정의 연결된 서비스에 '로그인' 버튼이 보입니다.\n- 요약 모델에 Antigravity(agy)와 Meta Muse API를 더했습니다. 직접 고른 요약 모델은 최근 목록에 없더라도 다른 모델로 바뀌지 않습니다.",
+  "pub_date": "2026-11-30T20:35:43.531Z",
   "platforms": {
     "darwin-aarch64": {
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRUkVid2l0N1o0RnZFZFBrSXV5WjZkS0JCbDFCRU0yMitackxLVkxIOVNYUDF2Nzl2Sk45dUcrVjZNL01KN2IxalE2YVVpT3dEbVREc0x5dGRvd0hwZDBzbU1MYlBqM1F3PQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk1NDc5NDMwCWZpbGU6dm9pbi0wLjAuMTEtZTM4ZDViNTU3ZjJlLmFwcC50YXIuZ3oJdmVyc2lvbjowLjAuMTEKR0NlMzBoMVFXa3p6S1ZVcDVhZWJGYkJHQXEwTzMrNzB0aERNa0dVOC9GbW5BYU1tbGdhUXZpTTRoMWdlNDZSdjFhcGtraERiUXFlZXVvR0FPalp3RGc9PQo=",
-      "url": "https://github.com/su-record/voin-releases/releases/download/v0.0.11/voin-0.0.11-e38d5b557f2e.app.tar.gz"
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRUkVid2l0N1o0RnI3a0toSmU4RENjd1BMWHRlS05kV213OFB0V2p4bEs5WUMwWUs1alBZaU5SR1FXTG05amNTbEVIbXQrei81aE1YeE5YZzlIVDFSTkN4a2hvcStiYndNPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2MDcwOTQzCWZpbGU6dm9pbi0wLjAuMTItNTA2ZjUxZjgxNjU2LmFwcC50YXIuZ3oJdmVyc2lvbjowLjAuMTIKT2Z3WjU4NVVGWVVkdUphOHlnRkNhcVczK0VqMFkzTDR2RW9pZWRkZzA3OHd4WHQ1eWxnd1pzckswYVhhZXNLcXo2Q1JUYmF6Kzg4cDdiMWR0ZENrQXc9PQo=",
+      "url": "https://github.com/su-record/voin-releases/releases/download/v0.0.12/voin-0.0.12-506f51f81656.app.tar.gz"
     }
   }
 }
