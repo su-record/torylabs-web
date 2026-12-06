@@ -60,6 +60,7 @@ export function Footer({ lang }: { lang: Lang }) {
   const t = text[lang];
   const details = [[t.company, company.name], [t.ceo, company.ceo], [t.biz, company.bizNumber], [t.address, company.address]];
   const guide = { en: "Relay setup guide", ja: "中継サーバーガイド", ko: "중계 서버 구축 가이드" };
+  const connect = { en: "AI Connect", ja: "AIコネクト", ko: "AI 커넥트" };
   return (
     <footer className="relative border-t border-[var(--line)] bg-[#f5f5f8]">
       <div aria-hidden="true" className="absolute inset-x-0 -top-px mx-auto h-px max-w-3xl bg-gradient-to-r from-transparent via-[var(--glow)] to-transparent opacity-40" />
@@ -74,6 +75,7 @@ export function Footer({ lang }: { lang: Lang }) {
           <Link href={localized(lang, "/vica")}>vica</Link>
           <Link href={localized(lang, "/voin")}>voin</Link>
           <Link href={localized(lang, "/ondo")}>ondo</Link>
+          <Link href={localized(lang, "/ai-connect")}>{connect[lang]}</Link>
           <Link href={localized(lang, "/relay")}>{guide[lang]}</Link>
         </nav>
         <p className="mt-6 flex flex-wrap gap-x-2">
