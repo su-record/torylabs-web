@@ -18,20 +18,22 @@ export default function AiConnectCopy({ items, labels }: { items: readonly CopyI
     }
   };
   return (
-    <div className="grid gap-4">
+    <div className="grid min-w-0 gap-4">
       {items.map((item) => {
         const state = states[item.id];
         return (
-          <article key={item.id} className="surface rounded-2xl p-6">
-            <h3 className="font-semibold">{item.label}</h3>
-            <p className="mt-2 text-sm leading-relaxed text-[var(--muted)]">{item.note}</p>
-            <p className="mt-4 max-w-full select-all whitespace-pre-wrap break-words rounded-xl border border-[var(--line)] bg-[#f7f7fa] px-4 py-3 font-mono text-[12.5px] leading-6">{item.text}</p>
+          <article key={item.id} className="surface min-w-0 max-w-full rounded-2xl p-6">
+            <h3 className="break-words font-semibold">{item.label}</h3>
+            <p className="mt-2 text-sm leading-relaxed break-words text-[var(--muted)]">{item.note}</p>
+            {/* The text is a URL or a URL-heavy line: `anywhere` keeps the block's min-content one character,
+                so neither the card nor the grid column can grow past the viewport on a phone. */}
+            <p className="mt-4 max-w-full min-w-0 select-all overflow-x-auto whitespace-pre-wrap [overflow-wrap:anywhere] rounded-xl border border-[var(--line)] bg-[#f7f7fa] px-4 py-3 font-mono text-[12.5px] leading-6">{item.text}</p>
             <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2">
               <button type="button" onClick={() => copy(item)} className="rounded-full bg-[var(--fg)] px-5 py-2.5 text-sm font-medium text-[var(--bg)] transition hover:bg-[#2a2a33]">
                 {state === "copied" ? labels.copied : labels.copy}
               </button>
               <span role="status" aria-live="polite" className="sr-only">{state === "copied" ? labels.copied : ""}</span>
-              {state === "failed" && <p role="alert" className="text-sm leading-relaxed">{labels.failed}</p>}
+              {state === "failed" && <p role="alert" className="text-sm leading-relaxed break-words">{labels.failed}</p>}
             </div>
           </article>
         );

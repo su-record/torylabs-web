@@ -287,7 +287,7 @@ export default function AiConnect({ lang }: { lang: Lang }) {
     <>
       <PageSchema lang={lang} path="/ai-connect" title={t.lead.join(" ")} description={t.intro} questions={t.faq} />
       <Header lang={lang} path="/ai-connect" />
-      <main lang={lang} className="mx-auto max-w-6xl overflow-x-clip px-6">
+      <main lang={lang} className="mx-auto w-full max-w-6xl overflow-x-clip px-6">
         <section className="relative isolate border-b border-[var(--line)] pt-24 pb-16 sm:pt-32 sm:pb-20">
           <div className="signal" aria-hidden="true">
             <i style={{ top: "18%" }} />
@@ -306,12 +306,12 @@ export default function AiConnect({ lang }: { lang: Lang }) {
 
         <section id="what" className="scroll-mt-24 border-b border-[var(--line)] py-20">
           <h2 className="mb-10 text-3xl font-semibold tracking-tight">{t.whatTitle}</h2>
-          <div className="grid gap-x-12 gap-y-9 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="grid min-w-0 gap-x-12 gap-y-9 sm:grid-cols-2 lg:grid-cols-3">
             {t.points.map((point, i) => (
-              <article key={point.t} data-reveal>
+              <article key={point.t} data-reveal className="min-w-0">
                 <span className="font-mono text-xs text-[var(--accent)]">0{i + 1}</span>
                 <h3 className="mt-3 font-semibold">{point.t}</h3>
-                <p className="mt-2 text-sm leading-relaxed text-[var(--muted)]">{point.d}</p>
+                <p className="mt-2 text-sm leading-relaxed break-words text-[var(--muted)]">{point.d}</p>
               </article>
             ))}
           </div>
@@ -321,7 +321,7 @@ export default function AiConnect({ lang }: { lang: Lang }) {
           <h2 className="text-3xl font-semibold tracking-tight">{t.copyTitle}</h2>
           <p className="mt-4 max-w-2xl text-sm leading-relaxed text-[var(--muted)]">{t.copyLead}</p>
           <div className="mt-10"><AiConnectCopy items={items} labels={t.labels} /></div>
-          <p className="mt-6 text-sm"><a href={REPO} target="_blank" rel="noopener noreferrer" className="underline decoration-[var(--line)] underline-offset-4 hover:text-[var(--accent)]">{REPO.replace("https://", "")} ↗</a></p>
+          <p className="mt-6 min-w-0 text-sm"><a href={REPO} target="_blank" rel="noopener noreferrer" className="break-all underline decoration-[var(--line)] underline-offset-4 hover:text-[var(--accent)]">{REPO.replace("https://", "")} ↗</a></p>
         </section>
 
         <section id="flow" className="scroll-mt-24 border-b border-[var(--line)] py-20">
@@ -331,39 +331,39 @@ export default function AiConnect({ lang }: { lang: Lang }) {
             <div className="flex flex-col items-stretch gap-1 sm:flex-row sm:items-center">
               <div className="relay-node flex min-w-0 flex-1 flex-col justify-center rounded-xl border border-[var(--line)] bg-white px-4 py-5 text-center">
                 <p className="font-semibold">{t.nodes[0].t}</p>
-                <p className="mt-1 text-xs leading-relaxed break-words text-[var(--muted)]">{t.nodes[0].d}</p>
+                <p className="mt-1 text-xs leading-relaxed break-words [overflow-wrap:anywhere] text-[var(--muted)]">{t.nodes[0].d}</p>
               </div>
               <Arrow label={t.edgeAsk} />
               <div className="relay-node flex min-w-0 flex-1 flex-col justify-center rounded-xl border border-[var(--line)] bg-white px-4 py-5 text-center">
                 <p className="font-semibold">{t.nodes[1].t}</p>
-                <p className="mt-1 text-xs leading-relaxed break-words text-[var(--muted)]">{t.nodes[1].d}</p>
+                <p className="mt-1 text-xs leading-relaxed break-words [overflow-wrap:anywhere] text-[var(--muted)]">{t.nodes[1].d}</p>
               </div>
               <Arrow label={t.edgeInbox} />
               <div className="relay-node flex min-w-0 flex-1 flex-col justify-center rounded-xl border border-[var(--line)] bg-white px-4 py-5 text-center">
                 <p className="font-semibold">{t.nodes[2].t}</p>
-                <p className="mt-1 text-xs leading-relaxed break-words text-[var(--muted)]">{t.nodes[2].d}</p>
+                <p className="mt-1 text-xs leading-relaxed break-words [overflow-wrap:anywhere] text-[var(--muted)]">{t.nodes[2].d}</p>
               </div>
             </div>
           </div>
-          <div className="mt-10 grid gap-x-12 gap-y-4 text-sm leading-relaxed text-[var(--muted)] md:grid-cols-2">
-            {t.flowText.map((paragraph) => <p key={paragraph} className="break-words">{paragraph}</p>)}
+          <div className="mt-10 grid min-w-0 gap-x-12 gap-y-4 text-sm leading-relaxed text-[var(--muted)] md:grid-cols-2">
+            {t.flowText.map((paragraph) => <p key={paragraph} className="min-w-0 break-words [overflow-wrap:anywhere]">{paragraph}</p>)}
           </div>
-          <div className="mt-12 grid gap-10 md:grid-cols-[1fr_1fr]">
-            <div>
+          <div className="mt-12 grid min-w-0 gap-10 md:grid-cols-[1fr_1fr]">
+            <div className="min-w-0">
               <h3 className="text-xl font-semibold">{t.doorsTitle}</h3>
               <p className="mt-3 text-sm leading-relaxed text-[var(--muted)]">{t.doorsText}</p>
-              <dl className="mt-6 space-y-2 text-sm">
+              <dl className="mt-6 min-w-0 space-y-2 text-sm">
                 {t.doors.map(([app, door]) => (
                   <div key={app} className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 border-b border-[var(--line)] pb-2">
                     <dt className="min-w-0 break-words">{app}</dt>
-                    <dd className="font-mono text-xs text-[var(--accent)]">{door}</dd>
+                    <dd className="font-mono text-xs break-all text-[var(--accent)]">{door}</dd>
                   </div>
                 ))}
               </dl>
             </div>
-            <div>
+            <div className="min-w-0">
               <h3 className="text-xl font-semibold">{t.codeTitle}</h3>
-              <pre className="mt-5 overflow-x-auto rounded-xl bg-[#1f1f24] p-5 font-mono text-[12.5px] leading-6 text-[#e8e8ec]">
+              <pre className="mt-5 max-w-full overflow-x-auto rounded-xl bg-[#1f1f24] p-5 font-mono text-[12.5px] leading-6 text-[#e8e8ec]">
                 {t.code.map((line) => <code key={line} className="block"><span className="select-none text-[#a79cff]">$ </span>{line}</code>)}
               </pre>
             </div>
@@ -372,24 +372,24 @@ export default function AiConnect({ lang }: { lang: Lang }) {
 
         <section id="install" className="scroll-mt-24 border-b border-[var(--line)] py-20">
           <h2 className="text-3xl font-semibold tracking-tight">{t.installTitle}</h2>
-          <ol className="mt-10 grid gap-6 md:grid-cols-2">
+          <ol className="mt-10 grid min-w-0 gap-6 md:grid-cols-2">
             {t.steps.map((step, i) => (
-              <li key={step.t} className="surface rounded-2xl p-6">
+              <li key={step.t} className="surface min-w-0 rounded-2xl p-6">
                 <span className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-[#f0ecfc] text-sm text-[var(--accent)]">{i + 1}</span>
                 <h3 className="mt-5 font-semibold">{step.t}</h3>
-                <p className="mt-2 text-sm leading-relaxed text-[var(--muted)]">{step.d}</p>
+                <p className="mt-2 text-sm leading-relaxed break-words [overflow-wrap:anywhere] text-[var(--muted)]">{step.d}</p>
               </li>
             ))}
           </ol>
         </section>
 
         <section id="repo" className="scroll-mt-24 border-b border-[var(--line)] py-20 md:grid md:grid-cols-[1fr_1.3fr] md:gap-14">
-          <div>
+          <div className="min-w-0">
             <h2 className="text-3xl font-semibold tracking-tight">{t.repoTitle}</h2>
             <p className="mt-4 text-sm leading-relaxed text-[var(--muted)]">{t.repoText}</p>
-            <a href={REPO} target="_blank" rel="noopener noreferrer" className="mt-7 inline-flex items-center gap-2 rounded-full border border-[var(--line)] bg-white px-5 py-2.5 font-mono text-[12.5px] transition hover:border-[#cfcfd8] hover:bg-[#f5f5f8]">{REPO.replace("https://", "")} <span aria-hidden="true">↗</span></a>
+            <a href={REPO} target="_blank" rel="noopener noreferrer" className="mt-7 inline-flex max-w-full min-w-0 items-center gap-2 break-all rounded-full border border-[var(--line)] bg-white px-5 py-2.5 font-mono text-[12.5px] transition hover:border-[#cfcfd8] hover:bg-[#f5f5f8]">{REPO.replace("https://", "")} <span aria-hidden="true">↗</span></a>
           </div>
-          <dl className="mt-8 space-y-3 text-sm md:mt-0">
+          <dl className="mt-8 min-w-0 space-y-3 text-sm md:mt-0">
             {t.folders.map(([folder, description]) => (
               <div key={folder} className="flex flex-col gap-0.5 border-b border-[var(--line)] pb-3 sm:flex-row sm:items-baseline sm:gap-4">
                 <dt className="shrink-0 font-mono text-[12.5px] text-[var(--accent)]">{folder}</dt>
