@@ -10,7 +10,7 @@ from urllib.robotparser import RobotFileParser
 OUT = Path(__file__).resolve().parents[1] / 'out'
 ORIGIN = 'https://torylabs.dev'
 LANGUAGES = ('en', 'ja', 'ko')
-PUBLIC = ('/', '/vica', '/voin', '/ondo', '/relay', '/ai-connect', '/privacy', '/terms')
+PUBLIC = ('/', '/vica', '/voin', '/ondo', '/relay', '/ai-connect', '/pic-style', '/privacy', '/terms')
 UNLISTED = ('/pricing', '/refund')
 LOCALES = {'en': 'en_US', 'ja': 'ja_JP', 'ko': 'ko_KR'}
 
@@ -107,7 +107,7 @@ def check_schema(doc, route, path, lang):
     assert 'address' not in organization and 'taxID' not in organization
     page = nodes[ORIGIN + route + '#webpage']
     assert page['inLanguage'] == lang and page['url'] == ORIGIN + route
-    if path in ('/', '/vica', '/voin', '/ondo', '/relay', '/ai-connect'):
+    if path in ('/', '/vica', '/voin', '/ondo', '/relay', '/ai-connect', '/pic-style'):
         faq = nodes[ORIGIN + route + '#faq']
         assert faq['@type'] == 'FAQPage' and len(faq['mainEntity']) >= 4
         body = normalize(' '.join(doc.text))
@@ -140,7 +140,7 @@ def check_crawl():
     entries = sitemap.findall('s:url', ns)
     expected = {ORIGIN + path_for(l, p) for p in PUBLIC for l in LANGUAGES}
     urls = [e.findtext('s:loc', namespaces=ns) for e in entries]
-    assert len(urls) == len(set(urls)) == 24 and set(urls) == expected, urls
+    assert len(urls) == len(set(urls)) == 27 and set(urls) == expected, urls
     for e in entries:
         url = e.findtext('s:loc', namespaces=ns)
         assert e.find('s:lastmod', ns) is None, 'Do not fabricate freshness from build time'
@@ -174,7 +174,7 @@ def main():
             assert target.is_file(), href
             if parsed.fragment:
                 assert parsed.fragment in Document(target.read_text()).ids, href
-    print('SEO PASS: 30 HTML documents; 24 sitemap URLs; languages, metadata, schemas, robots, links and PNG.')
+    print('SEO PASS: 33 HTML documents; 27 sitemap URLs; languages, metadata, schemas, robots, links and PNG.')
 
 
 if __name__ == '__main__':

@@ -76,6 +76,7 @@ export function Footer({ lang }: { lang: Lang }) {
           <Link href={localized(lang, "/voin")}>voin</Link>
           <Link href={localized(lang, "/ondo")}>ondo</Link>
           <Link href={localized(lang, "/ai-connect")}>{connect[lang]}</Link>
+          <Link href={localized(lang, "/pic-style")}>Pic Style</Link>
           <Link href={localized(lang, "/relay")}>{guide[lang]}</Link>
         </nav>
         <p className="mt-6 flex flex-wrap gap-x-2">

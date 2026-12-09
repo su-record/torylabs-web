@@ -57,7 +57,7 @@ def check_browser(browser, base):
             errors = []
             page.on('pageerror', lambda error: errors.append(str(error)))
             for lang, prefix in [('en', ''), ('ko', '/ko'), ('ja', '/ja')]:
-                for route in ('', '/vica', '/voin', '/ondo', '/relay', '/ai-connect'):
+                for route in ('', '/vica', '/voin', '/ondo', '/relay', '/ai-connect', '/pic-style'):
                     path = prefix + route or '/'
                     inspect_page(page, base, path, lang)
                     if route == '/vica':
@@ -66,7 +66,7 @@ def check_browser(browser, base):
                         assert windows.first.is_visible() and windows.first.is_enabled(), path
                         assert windows.first.get_attribute('aria-disabled') is None, path
                         assert 'x64' in windows.first.inner_text(), path
-                    if route in ('', '/vica', '/voin', '/ondo', '/ai-connect'):
+                    if route in ('', '/vica', '/voin', '/ondo', '/ai-connect', '/pic-style'):
                         assert page.locator('#faq dt').count() >= 4
                         # Whole question and answer are visible to visitors, not schema-only.
                         first = page.locator('#faq dd').first
