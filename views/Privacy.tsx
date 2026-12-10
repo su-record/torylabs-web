@@ -17,7 +17,7 @@ const body: Record<Lang, React.ReactNode> = {
       <p>This Privacy Policy explains how Tory Labs (&quot;we&quot;, &quot;us&quot;, &quot;our&quot;), operated by Suwon Ham (함수원), handles personal information across our website, products, and services. This policy complies with the EU General Data Protection Regulation (GDPR), California Consumer Privacy Act (CCPA/CPRA), and Korea&apos;s Personal Information Protection Act (PIPA, 개인정보 보호법).</p>
 
       <h2>1. Who We Are</h2>
-      <p>Tory Labs is a sole proprietorship operated by Suwon Ham (함수원). We provide software products (Vica terminal app, Voin dictation/summary app) and a Google OAuth application (&quot;ToryLabs&quot;) that enables users to sign in and access Google services through our web and desktop clients.</p>
+      <p>Tory Labs is a sole proprietorship operated by Suwon Ham (함수원). We provide software products (Vica terminal app, Voin dictation/summary app) and a Google OAuth application (&quot;bymin&quot;, operated by Tory Labs) that enables users to sign in and access Google services through our web and desktop clients.</p>
       <p><strong>Contact:</strong> {mail}</p>
 
       <h2>2. Information We Collect</h2>
@@ -35,17 +35,15 @@ const body: Record<Lang, React.ReactNode> = {
       <p>We use Firebase Authentication to manage sign-in sessions.</p>
 
       <h3>2.3 Google User Data</h3>
-      <p>Our Google OAuth app (&quot;ToryLabs&quot;) requests access to the following Google APIs and scopes. <strong>All access is used solely to provide user-facing features you explicitly request.</strong> We do not sell, share for advertising, or use your Google data to train generalized AI or machine learning models.</p>
+      <p>Our Google OAuth app (&quot;bymin&quot;, operated by Tory Labs) requests access to the following Google APIs and scopes. <strong>All access is used solely to provide user-facing features you explicitly request.</strong> We do not sell, share for advertising, or use your Google data to train generalized AI or machine learning models.</p>
 
-      <p><strong>Basic Identity and Profile (openid, email, profile):</strong> Used to sign you in and display your name in the app.</p>
+      <p><strong>Basic Identity and Profile (openid, userinfo.email, userinfo.profile):</strong> Used to sign you in and display your name in the app.</p>
 
-      <p><strong>Gmail (gmail.modify):</strong> Allows you to read, compose, send, and manage your email messages through our app. Used only when you request email-related features (e.g., viewing inbox, sending mail, organizing messages). We do not read your emails except to display them to you or perform actions you request.</p>
+      <p><strong>Google Drive (drive.file):</strong> Allows access only to files that our app creates or that you explicitly open/select through the file picker. We do not have access to your entire Drive. Used only when you request file operations (e.g., opening a document, saving a file).</p>
 
-      <p><strong>Google Drive (drive):</strong> Allows you to browse, read, create, update, and manage files and folders in your Drive. Used only when you request file operations (e.g., opening a document, uploading a file). We access only the files you interact with through the app.</p>
+      <p><strong>Google Calendar (calendar):</strong> Allows you to view and manage your calendar events. Used only when you request calendar features (e.g., viewing your schedule, creating events).</p>
 
-      <p><strong>Google Calendar:</strong> Allows you to view and manage your calendar events. Used only when you request calendar features (e.g., viewing your schedule, creating events).</p>
-
-      <p><strong>Google Sheets and Google Docs:</strong> Allows you to read and edit spreadsheets and documents you own or have access to. Used only when you request document or spreadsheet operations.</p>
+      <p><strong>Google Sheets (spreadsheets) and Google Docs (documents):</strong> Allows you to read and edit spreadsheets and documents you own or have access to. Used only when you request document or spreadsheet operations.</p>
 
       <p><strong>YouTube (youtube, youtube.upload):</strong> Allows you to upload videos, manage your channel, and interact with YouTube content on your behalf. Used only when you request video upload or channel management features.</p>
 
@@ -70,7 +68,7 @@ const body: Record<Lang, React.ReactNode> = {
       <ul>
         <li>Provide and operate our products and services</li>
         <li>Authenticate your identity and manage your session</li>
-        <li>Perform actions you request (e.g., accessing your Gmail, Drive, Calendar, YouTube data to display it to you or perform operations on your behalf)</li>
+        <li>Perform actions you request (e.g., accessing your Drive, Calendar, YouTube data to display it to you or perform operations on your behalf)</li>
         <li>Send service-related communications (e.g., subscription keys, updates)</li>
         <li>Ensure security and prevent fraud or abuse</li>
         <li>Comply with legal obligations</li>
@@ -167,7 +165,7 @@ const body: Record<Lang, React.ReactNode> = {
       <p>本プライバシーポリシーは、Suwon Ham（함수원）が運営するTory Labs（以下「当社」）が、ウェブサイト、製品、サービスで個人情報をどう扱うかを説明します。本ポリシーはEU一般データ保護規則（GDPR）、カリフォルニア州消費者プライバシー法（CCPA/CPRA）、韓国個人情報保護法（PIPA, 개인정보 보호법）に準拠します。翻訳と英語版が異なる場合は英語版が優先します。</p>
 
       <h2>1. 当社について</h2>
-      <p>Tory Labsは、Suwon Ham（함수원）が運営する個人事業です。ソフトウェア製品（Vicaターミナルアプリ、Voin音声文字起こし・要約アプリ）と、ユーザーがGoogleサービスにサインインしアクセスできるGoogleアプリ（&quot;ToryLabs&quot;）をウェブ版とデスクトップ版で提供しています。</p>
+      <p>Tory Labsは、Suwon Ham（함수원）が運営する個人事業です。ソフトウェア製品（Vicaターミナルアプリ、Voin音声文字起こし・要約アプリ）と、ユーザーがGoogleサービスにサインインしアクセスできるGoogleアプリ（&quot;bymin&quot;、Tory Labs運営）をウェブ版とデスクトップ版で提供しています。</p>
       <p><strong>お問い合わせ:</strong> {mail}</p>
 
       <h2>2. 収集する情報</h2>
@@ -185,17 +183,15 @@ const body: Record<Lang, React.ReactNode> = {
       <p>サインインセッションの管理にはFirebase Authenticationを使います。</p>
 
       <h3>2.3 Googleユーザーデータ</h3>
-      <p>当社のGoogleアプリ（&quot;ToryLabs&quot;）は次のGoogle APIとスコープへのアクセスを要求します。<strong>すべてのアクセスは、ユーザーが明示的に要求した機能を提供するためだけに使います。</strong>Googleデータを販売したり、広告目的で共有したり、汎用的なAI・機械学習モデルの学習に使ったりしません。</p>
+      <p>当社のGoogleアプリ（&quot;bymin&quot;、Tory Labs運営）は次のGoogle APIとスコープへのアクセスを要求します。<strong>すべてのアクセスは、ユーザーが明示的に要求した機能を提供するためだけに使います。</strong>Googleデータを販売したり、広告目的で共有したり、汎用的なAI・機械学習モデルの学習に使ったりしません。</p>
 
-      <p><strong>基本ID・プロフィール（openid、email、profile）:</strong> サインインと、アプリ内での氏名表示に使います。</p>
+      <p><strong>基本ID・プロフィール（openid、userinfo.email、userinfo.profile）:</strong> サインインと、アプリ内での氏名表示に使います。</p>
 
-      <p><strong>Gmail（gmail.modify）:</strong> アプリ経由でメールの読み取り、作成、送信、管理ができます。メール関連機能（受信トレイ表示、送信、整理など）をリクエストしたときのみ使います。表示または操作のリクエスト以外では、メールを読みません。</p>
+      <p><strong>Google Drive（drive.file）:</strong> 当社アプリが作成したファイル、またはユーザーがファイルピッカーで明示的に開いた・選択したファイルのみにアクセスします。Drive全体へのアクセスはありません。ファイル操作（文書を開く、ファイルを保存するなど）をリクエストしたときのみ使います。</p>
 
-      <p><strong>Google Drive（drive）:</strong> Drive内のファイルやフォルダの閲覧、読み取り、作成、更新、管理ができます。ファイル操作（文書を開く、ファイルアップロードなど）をリクエストしたときのみ使います。アプリ経由で操作したファイルのみアクセスします。</p>
+      <p><strong>Google Calendar（calendar）:</strong> カレンダー予定の表示と管理ができます。カレンダー機能（予定表示、イベント作成など）をリクエストしたときのみ使います。</p>
 
-      <p><strong>Google Calendar:</strong> カレンダー予定の表示と管理ができます。カレンダー機能（予定表示、イベント作成など）をリクエストしたときのみ使います。</p>
-
-      <p><strong>Google SheetsとGoogle Docs:</strong> 所有または権限のあるスプレッドシートや文書の読み取り・編集ができます。文書・スプレッドシート操作をリクエストしたときのみ使います。</p>
+      <p><strong>Google Sheets（spreadsheets）とGoogle Docs（documents）:</strong> 所有または権限のあるスプレッドシートや文書の読み取り・編集ができます。文書・スプレッドシート操作をリクエストしたときのみ使います。</p>
 
       <p><strong>YouTube（youtube、youtube.upload）:</strong> 動画のアップロード、チャンネル管理、YouTubeコンテンツとのやり取りをユーザーに代わって実行できます。動画アップロードまたはチャンネル管理機能をリクエストしたときのみ使います。</p>
 
@@ -220,7 +216,7 @@ const body: Record<Lang, React.ReactNode> = {
       <ul>
         <li>製品・サービスの提供と運営</li>
         <li>本人確認とセッション管理</li>
-        <li>リクエストされた操作（Gmail、Drive、Calendar、YouTubeデータの表示、ユーザーに代わる操作など）の実行</li>
+        <li>リクエストされた操作（Drive、Calendar、YouTubeデータの表示、ユーザーに代わる操作など）の実行</li>
         <li>サービス関連連絡の送信（サブスクリプションキー、更新情報など）</li>
         <li>セキュリティ確保、不正・悪用の防止</li>
         <li>法的義務の履行</li>
@@ -317,7 +313,7 @@ const body: Record<Lang, React.ReactNode> = {
       <p>이 개인정보처리방침은 Suwon Ham (함수원)이 운영하는 Tory Labs(&quot;저희&quot;, &quot;당사&quot;)가 웹사이트, 제품, 서비스에서 개인정보를 어떻게 처리하는지 설명합니다. 본 방침은 EU 일반 데이터 보호 규정(GDPR), 캘리포니아 소비자 개인정보 보호법(CCPA/CPRA), 대한민국 개인정보 보호법(PIPA)을 준수합니다. 번역본과 영문본이 다르면 영문본을 따릅니다.</p>
 
       <h2>1. 사업자 정보</h2>
-      <p>Tory Labs는 Suwon Ham (함수원)이 운영하는 개인사업자입니다. 소프트웨어 제품(Vica 터미널 앱, Voin 음성인식·요약 앱)과 웹 및 데스크톱 클라이언트에서 Google 서비스 로그인 및 접근을 가능하게 하는 Google OAuth 애플리케이션(&quot;ToryLabs&quot;)을 제공합니다.</p>
+      <p>Tory Labs는 Suwon Ham (함수원)이 운영하는 개인사업자입니다. 소프트웨어 제품(Vica 터미널 앱, Voin 음성인식·요약 앱)과 웹 및 데스크톱 클라이언트에서 Google 서비스 로그인 및 접근을 가능하게 하는 Google OAuth 애플리케이션(&quot;bymin&quot;, Tory Labs 운영)을 제공합니다.</p>
       <p><strong>연락처:</strong> {mail}</p>
 
       <h2>2. 수집하는 정보</h2>
@@ -335,17 +331,15 @@ const body: Record<Lang, React.ReactNode> = {
       <p>로그인 세션 관리에는 Firebase Authentication을 사용합니다.</p>
 
       <h3>2.3 Google 사용자 데이터</h3>
-      <p>저희 Google OAuth 앱(&quot;ToryLabs&quot;)은 다음 Google API와 범위(scope)에 대한 접근을 요청합니다. <strong>모든 접근은 사용자가 명시적으로 요청한 기능을 제공하기 위한 목적으로만 사용됩니다.</strong> Google 데이터를 판매하거나, 광고 목적으로 공유하거나, 범용 AI/머신러닝 모델 학습에 사용하지 않습니다.</p>
+      <p>저희 Google OAuth 앱(&quot;bymin&quot;, Tory Labs 운영)은 다음 Google API와 범위(scope)에 대한 접근을 요청합니다. <strong>모든 접근은 사용자가 명시적으로 요청한 기능을 제공하기 위한 목적으로만 사용됩니다.</strong> Google 데이터를 판매하거나, 광고 목적으로 공유하거나, 범용 AI/머신러닝 모델 학습에 사용하지 않습니다.</p>
 
-      <p><strong>기본 신원 및 프로필 (openid, email, profile):</strong> 로그인 및 앱 내 이름 표시에 사용합니다.</p>
+      <p><strong>기본 신원 및 프로필 (openid, userinfo.email, userinfo.profile):</strong> 로그인 및 앱 내 이름 표시에 사용합니다.</p>
 
-      <p><strong>Gmail (gmail.modify):</strong> 앱을 통해 이메일 읽기, 작성, 전송, 관리를 할 수 있습니다. 이메일 관련 기능(받은편지함 보기, 메일 보내기, 정리 등)을 요청할 때만 사용합니다. 사용자가 요청한 표시 또는 작업 외에는 이메일을 읽지 않습니다.</p>
+      <p><strong>Google Drive (drive.file):</strong> 저희 앱이 생성한 파일 또는 사용자가 파일 선택기를 통해 명시적으로 열거나 선택한 파일에만 접근합니다. Drive 전체에 대한 접근 권한은 없습니다. 파일 작업(문서 열기, 파일 저장 등)을 요청할 때만 사용합니다.</p>
 
-      <p><strong>Google Drive (drive):</strong> Drive 내 파일 및 폴더 탐색, 읽기, 생성, 업데이트, 관리를 할 수 있습니다. 파일 작업(문서 열기, 파일 업로드 등)을 요청할 때만 사용합니다. 앱을 통해 사용자가 직접 작업한 파일에만 접근합니다.</p>
+      <p><strong>Google Calendar (calendar):</strong> 캘린더 일정 보기 및 관리를 할 수 있습니다. 캘린더 기능(일정 보기, 이벤트 생성 등)을 요청할 때만 사용합니다.</p>
 
-      <p><strong>Google Calendar:</strong> 캘린더 일정 보기 및 관리를 할 수 있습니다. 캘린더 기능(일정 보기, 이벤트 생성 등)을 요청할 때만 사용합니다.</p>
-
-      <p><strong>Google Sheets 및 Google Docs:</strong> 소유하거나 접근 권한이 있는 스프레드시트 및 문서를 읽고 편집할 수 있습니다. 문서 또는 스프레드시트 작업을 요청할 때만 사용합니다.</p>
+      <p><strong>Google Sheets (spreadsheets) 및 Google Docs (documents):</strong> 소유하거나 접근 권한이 있는 스프레드시트 및 문서를 읽고 편집할 수 있습니다. 문서 또는 스프레드시트 작업을 요청할 때만 사용합니다.</p>
 
       <p><strong>YouTube (youtube, youtube.upload):</strong> 동영상 업로드, 채널 관리, YouTube 콘텐츠와의 상호작용을 사용자 대신 수행할 수 있습니다. 동영상 업로드 또는 채널 관리 기능을 요청할 때만 사용합니다.</p>
 
@@ -370,7 +364,7 @@ const body: Record<Lang, React.ReactNode> = {
       <ul>
         <li>제품 및 서비스 제공 및 운영</li>
         <li>사용자 본인 확인 및 세션 관리</li>
-        <li>사용자가 요청한 작업 수행(Gmail, Drive, Calendar, YouTube 데이터 표시 또는 사용자를 대신한 작업 수행 등)</li>
+        <li>사용자가 요청한 작업 수행(Drive, Calendar, YouTube 데이터 표시 또는 사용자를 대신한 작업 수행 등)</li>
         <li>서비스 관련 통신 전송(구독 키, 업데이트 등)</li>
         <li>보안 보장 및 사기·악용 방지</li>
         <li>법적 의무 이행</li>
