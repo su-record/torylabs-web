@@ -5,7 +5,7 @@ export const TBD = "TBD";
 export const company = {
   name: "Tory Labs",
   domain: "https://torylabs.dev",
-  email: "su@torylabs.dev",
+  email: "contact@torylabs.dev",
   ceo: TBD, // TODO: CEO full name
   bizNumber: TBD, // TODO: Business registration number
   address: TBD, // TODO: Business address

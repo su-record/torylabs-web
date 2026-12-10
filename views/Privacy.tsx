@@ -4,156 +4,464 @@ import { type Lang } from "@/content/i18n";
 import { LegalPage } from "@/components/Chrome";
 import { company } from "@/content/company";
 
-const UPDATED = { en: "November 24, 2026", ja: "2026年11月24日", ko: "2026년 11월 24일" };
+const UPDATED = { en: "December 10, 2026", ja: "2026年12月10日", ko: "2026년 12월 10일" };
 const title = { en: "Privacy Policy", ja: "プライバシーポリシー", ko: "개인정보처리방침" };
 const mail = <a href={`mailto:${company.email}`}>{company.email}</a>;
 const paddlePolicy = <a href="https://www.paddle.com/legal/privacy" target="_blank" rel="noopener noreferrer">Paddle Privacy Policy</a>;
+const googlePolicy = <a href="https://developers.google.com/terms/api-services-user-data-policy" target="_blank" rel="noopener noreferrer">Google API Services User Data Policy</a>;
+const googlePermissions = <a href="https://myaccount.google.com/permissions" target="_blank" rel="noopener noreferrer">https://myaccount.google.com/permissions</a>;
 
 const body: Record<Lang, React.ReactNode> = {
   en: (
     <>
-      <p>This Privacy Policy explains how Tory Labs (&quot;we&quot;, &quot;us&quot;) handles information across our website, our products, and our content automation tools.</p>
+      <p>This Privacy Policy explains how Tory Labs (&quot;we&quot;, &quot;us&quot;, &quot;our&quot;), operated by Suwon Ham (함수원), handles personal information across our website, products, and services. This policy complies with the EU General Data Protection Regulation (GDPR), California Consumer Privacy Act (CCPA/CPRA), and Korea&apos;s Personal Information Protection Act (PIPA, 개인정보 보호법).</p>
 
-      <h2>This website</h2>
+      <h2>1. Who We Are</h2>
+      <p>Tory Labs is a sole proprietorship operated by Suwon Ham (함수원). We provide software products (Vica terminal app, Voin dictation/summary app) and a Google OAuth application (&quot;bymin&quot;, operated by Tory Labs) that enables users to sign in and access Google services through our web and desktop clients.</p>
+      <p><strong>Contact:</strong> {mail}</p>
+
+      <h2>2. Information We Collect</h2>
+
+      <h3>2.1 This Website</h3>
       <p>torylabs.dev does not collect personal data. It uses no cookies, no analytics, and no tracking. If you email us, we use your message and address only to reply.</p>
 
-      <h2>Our products</h2>
-      <p>Our products are designed to run on your own device whenever possible.</p>
+      <h3>2.2 Account Information</h3>
+      <p>When you sign in with Google through our OAuth app, we collect:</p>
       <ul>
-        <li><strong>vica</strong> runs on your computer. Your code and prompts go from your computer to the agent providers you use (such as Anthropic, OpenAI, Google, xAI or Meta), under their terms; they do not pass through our servers. To check for updates, vica sends its platform, CPU architecture and version to vica.torylabs.dev. To show how much of each plan you have used, vica reads the sign-in token each agent CLI keeps on your computer and sends it only to that agent&apos;s provider; it does not store the token or send it anywhere else.</li>
-        <li><strong>voin</strong> processes audio, transcription, and meeting notes locally on your computer. It does not send your audio or transcripts to our servers. If you choose to enable an optional third-party service or model, that provider&apos;s terms and privacy policy apply to data you send to it.</li>
-        <li><strong>vibe</strong> runs locally alongside the AI coding tools you already use. We do not collect your code or project data through it.</li>
-        <li><strong>Tory</strong> may have its own privacy notice within the service, which applies in addition to this policy.</li>
+        <li>Your email address</li>
+        <li>Your name and profile information</li>
+        <li>Google account user ID</li>
+      </ul>
+      <p>We use Firebase Authentication to manage sign-in sessions.</p>
+
+      <h3>2.3 Google User Data</h3>
+      <p>Our Google OAuth app (&quot;bymin&quot;, operated by Tory Labs) requests access to the following Google APIs and scopes. <strong>All access is used solely to provide user-facing features you explicitly request.</strong> We do not sell, share for advertising, or use your Google data to train generalized AI or machine learning models.</p>
+
+      <p><strong>Basic Identity and Profile (openid, userinfo.email, userinfo.profile):</strong> Used to sign you in and display your name in the app.</p>
+
+      <p><strong>Google Drive (drive.file):</strong> Allows access only to files that our app creates or that you explicitly open/select through the file picker. We do not have access to your entire Drive. Used only when you request file operations (e.g., opening a document, saving a file).</p>
+
+      <p><strong>Google Calendar (calendar):</strong> Allows you to view and manage your calendar events. Used only when you request calendar features (e.g., viewing your schedule, creating events).</p>
+
+      <p><strong>Google Sheets (spreadsheets) and Google Docs (documents):</strong> Allows you to read and edit spreadsheets and documents you own or have access to. Used only when you request document or spreadsheet operations.</p>
+
+      <p><strong>YouTube (youtube, youtube.upload):</strong> Allows you to upload videos, manage your channel, and interact with YouTube content on your behalf. Used only when you request video upload or channel management features.</p>
+
+      <p><strong>YouTube Analytics (yt-analytics.readonly, yt-analytics-monetary.readonly):</strong> Allows you to view analytics and monetization reports for your YouTube channel. Used only when you request analytics features. We do not store your analytics data.</p>
+
+      <p className="font-semibold">Tory Labs&apos; use and transfer of information received from Google APIs will adhere to the {googlePolicy}, including the Limited Use requirements.</p>
+
+      <p><strong>No human access:</strong> We do not read your Google data with human eyes except when necessary for security (e.g., investigating abuse), legal compliance, or with your explicit consent (e.g., customer support you initiate).</p>
+
+      <h3>2.4 Usage and Device Data</h3>
+      <ul>
+        <li><strong>vica</strong> sends its platform, CPU architecture, and version to vica.torylabs.dev to check for updates. It reads agent CLI sign-in tokens stored locally on your computer and sends each token only to that agent&apos;s provider (e.g., Anthropic, OpenAI, Google, xAI, Meta) to show plan usage; tokens are not stored on our servers.</li>
+        <li><strong>voin</strong> processes audio and transcription locally. We do not receive your audio or transcript data unless you enable a third-party service, in which case that provider&apos;s terms apply.</li>
+        <li>We may collect technical information such as IP address, browser type, operating system, and error logs to maintain and improve our services.</li>
       </ul>
 
-      <div hidden>
-      <h2>vica relay subscription (coming soon)</h2>
-      <p>The subscription needs no account.</p>
+      <h3>2.5 Cookies</h3>
+      <p>Our website does not use cookies. Our authentication service (Firebase) may use session cookies necessary for sign-in functionality.</p>
+
+      <h2>3. How We Use Your Information</h2>
+      <p>We use collected information to:</p>
       <ul>
-        <li><strong>Payment.</strong> Paddle.com, our Merchant of Record, collects your payment details, email, and billing country under the {paddlePolicy}. We never see your card details.</li>
-        <li><strong>What we keep.</strong> Your subscription key, and from Paddle the subscription ID, customer ID, subscription status and next billing date. They are stored on Cloudflare, our hosting provider.</li>
-        <li><strong>Your email.</strong> When the subscription starts, we get your email from Paddle once to send you the key through Resend, our email provider. We do not store it. If you recover a lost key, the email and transaction ID you enter are checked with Paddle and not stored.</li>
-        <li><strong>Retention.</strong> We keep the subscription record while the subscription exists. After it ends, email us to have it deleted.</li>
+        <li>Provide and operate our products and services</li>
+        <li>Authenticate your identity and manage your session</li>
+        <li>Perform actions you request (e.g., accessing your Drive, Calendar, YouTube data to display it to you or perform operations on your behalf)</li>
+        <li>Send service-related communications (e.g., subscription keys, updates)</li>
+        <li>Ensure security and prevent fraud or abuse</li>
+        <li>Comply with legal obligations</li>
+      </ul>
+      <p>We do not use your personal information for advertising, marketing to third parties, or training generalized AI/ML models.</p>
+
+      <h2>4. Legal Bases for Processing (GDPR)</h2>
+      <p>For users in the European Economic Area (EEA), UK, and Switzerland, our legal bases are:</p>
+      <ul>
+        <li><strong>Consent:</strong> You explicitly consent when you authorize our app to access your Google account.</li>
+        <li><strong>Contract:</strong> Processing is necessary to provide the services you request.</li>
+        <li><strong>Legitimate interests:</strong> We process technical data (e.g., error logs, update checks) to maintain and improve our services, balanced against your rights.</li>
+        <li><strong>Legal obligation:</strong> We process data when required by law (e.g., responding to lawful requests).</li>
       </ul>
 
-      </div>
-      <h2>Social media publishing tools</h2>
-      <p>Tory Labs operates automation tools that publish content to social media platforms on behalf of the account owner.</p>
-      <p><strong>Information we access.</strong> With your explicit authorization through each platform&apos;s OAuth flow, our application may access:</p>
+      <h2>5. Sharing and Third-Party Services</h2>
+      <p>We share data only as described below. We do not sell personal information.</p>
       <ul>
-        <li>Your basic profile information (such as name and account/profile ID) on the connected platform (e.g., LinkedIn, Instagram, YouTube, X, Threads).</li>
-        <li>Permission to create and publish posts, images, and videos on your behalf on the accounts you connect.</li>
+        <li><strong>Google / Firebase:</strong> We use Firebase Authentication (a Google service) to manage sign-in. Google receives your email and profile as part of the OAuth flow and authentication.</li>
+        <li><strong>Cloudflare:</strong> Our website and services are hosted on Cloudflare. Cloudflare may process technical data (e.g., IP addresses) as part of hosting and security services. See <a href="https://www.cloudflare.com/privacypolicy/" target="_blank" rel="noopener noreferrer">Cloudflare Privacy Policy</a>.</li>
+        <li><strong>AI and Agent Providers:</strong> When you use vica, your prompts and code are sent directly from your computer to the providers you select (e.g., Anthropic, OpenAI, Google, xAI, Meta) under their respective terms. We do not intermediate this data.</li>
+        <li><strong>Social Media Platforms:</strong> When you use our publishing tools, we access and post to platforms (LinkedIn, Instagram, YouTube, X, Threads) you connect, only to perform actions you authorize.</li>
+        <li><strong>Paddle.com:</strong> For subscription payments (future), Paddle acts as Merchant of Record and collects payment information under the {paddlePolicy}. We receive subscription status but never see your card details.</li>
+        <li><strong>Law Enforcement and Legal Requirements:</strong> We may disclose information if required by law, court order, or to protect our rights or others&apos; safety.</li>
       </ul>
-      <p><strong>How we use it.</strong> We use this access solely to publish content that you create and approve. We do not sell, rent, or share your data with any third party, and we do not use it for advertising or profiling.</p>
-      <p><strong>Data storage.</strong> Access tokens are stored securely and used only to perform the actions you authorize. We retain only what is necessary to operate the service, and we do not store the content of your social accounts beyond what is needed to publish your approved posts.</p>
-      <p><strong>Your control.</strong> You may revoke the application&apos;s access at any time from the connected platform&apos;s settings (for example, on LinkedIn: Settings → Data privacy → Permitted services). Revoking access immediately stops all future actions.</p>
-      <p><strong>Third-party platforms.</strong> When you connect a social platform, that platform&apos;s own privacy policy and terms govern your use of it. We act only within the permissions you grant.</p>
 
-      <h2>Changes</h2>
-      <p>We may update this policy from time to time. Changes take effect when posted on this page, with the &quot;Last updated&quot; date revised.</p>
+      <h2>6. International Data Transfers</h2>
+      <p>Your data may be transferred to and processed in countries outside your own, including the United States and other jurisdictions where our service providers operate. When we transfer data from the EEA, UK, or Switzerland, we rely on appropriate safeguards such as Standard Contractual Clauses or the EU-U.S. Data Privacy Framework (where applicable).</p>
 
-      <h2>Contact</h2>
-      <p>For any questions about this policy, contact us at {mail}.</p>
+      <h2>7. Data Retention and Deletion</h2>
+      <p>We retain your data only as long as necessary to provide our services or comply with legal obligations.</p>
+      <ul>
+        <li><strong>Account and Google Access Tokens:</strong> Retained while you remain signed in and have authorized our app. You may revoke access at any time via {googlePermissions}.</li>
+        <li><strong>Subscription Records (future):</strong> Retained while your subscription is active. After cancellation, you may request deletion by emailing {mail}.</li>
+        <li><strong>Technical Logs:</strong> Typically retained for a limited period (e.g., 90 days) for security and troubleshooting.</li>
+      </ul>
+      <p><strong>How to delete your data:</strong> To request deletion of your personal information, email {mail}. After verification, we will delete your data within 30 days, except where retention is required by law.</p>
+
+      <h2>8. Security</h2>
+      <p>We implement industry-standard technical and organizational measures to protect your data, including encryption in transit (TLS/HTTPS), secure token storage, access controls, and regular security reviews. However, no method of transmission or storage is 100% secure. You are responsible for keeping your account credentials confidential.</p>
+
+      <h2>9. Your Rights</h2>
+      
+      <h3>9.1 GDPR Rights (EEA, UK, Switzerland)</h3>
+      <p>You have the right to:</p>
+      <ul>
+        <li><strong>Access:</strong> Request a copy of your personal data.</li>
+        <li><strong>Rectification:</strong> Correct inaccurate or incomplete data.</li>
+        <li><strong>Erasure:</strong> Request deletion of your data (&quot;right to be forgotten&quot;).</li>
+        <li><strong>Restriction:</strong> Request limited processing of your data.</li>
+        <li><strong>Data Portability:</strong> Receive your data in a structured, commonly used format.</li>
+        <li><strong>Object:</strong> Object to processing based on legitimate interests.</li>
+        <li><strong>Withdraw Consent:</strong> Withdraw consent at any time (e.g., revoke Google OAuth access via {googlePermissions}).</li>
+        <li><strong>Lodge a Complaint:</strong> Contact your local data protection authority if you believe your rights have been violated.</li>
+      </ul>
+
+      <h3>9.2 CCPA/CPRA Rights (California)</h3>
+      <p>California residents have the right to:</p>
+      <ul>
+        <li><strong>Know:</strong> Request disclosure of personal information collected, used, shared, or sold in the past 12 months.</li>
+        <li><strong>Delete:</strong> Request deletion of your personal information.</li>
+        <li><strong>Correct:</strong> Request correction of inaccurate personal information.</li>
+        <li><strong>Opt-Out:</strong> We do not sell or share personal information for cross-context behavioral advertising.</li>
+        <li><strong>Non-Discrimination:</strong> You will not be discriminated against for exercising your rights.</li>
+        <li><strong>Limit Use of Sensitive Personal Information:</strong> We do not use sensitive personal information beyond what is necessary to provide our services.</li>
+      </ul>
+
+      <h3>9.3 PIPA Rights (Korea, 개인정보 보호법)</h3>
+      <p>Korean users (대한민국 이용자) have the right to:</p>
+      <ul>
+        <li>Access and obtain a copy of your personal information (개인정보 열람 및 제공 요구)</li>
+        <li>Correct or update inaccurate personal information (개인정보 정정 요구)</li>
+        <li>Request deletion of your personal information (개인정보 삭제 요구)</li>
+        <li>Request suspension of processing (개인정보 처리정지 요구)</li>
+        <li>Withdraw consent at any time (동의 철회)</li>
+      </ul>
+      <p>To exercise your rights under GDPR, CCPA/CPRA, or PIPA, email {mail}. We will respond within the timeframes required by applicable law (typically within 30 days).</p>
+
+      <h2>10. Children&apos;s Privacy</h2>
+      <p>Our services are not directed to children under 13 (or under 16 in the EEA). We do not knowingly collect personal information from children. If we learn we have collected such information, we will delete it promptly. If you believe we have collected information from a child, contact {mail}.</p>
+
+      <h2>11. Changes to This Policy</h2>
+      <p>We may update this Privacy Policy from time to time to reflect changes in our practices, legal requirements, or service features. Changes take effect when posted on this page, with the &quot;Last updated&quot; date revised. If we make material changes, we will provide notice (e.g., via email or a prominent notice on our website) as required by applicable law. Continued use of our services after changes constitutes acceptance.</p>
+
+      <h2>12. Contact Us</h2>
+      <p>For questions about this Privacy Policy, to exercise your rights, or to request data deletion, contact us at:</p>
+      <p><strong>Email:</strong> {mail}<br />
+      <strong>Data Protection Contact:</strong> {mail}</p>
+      <p>We will respond to your inquiry within the timeframes required by applicable law.</p>
     </>
   ),
   ja: (
     <>
-      <p>本プライバシーポリシーは、Tory Labs（以下「当社」）が、ウェブサイト、製品、コンテンツ自動化ツールで情報をどう扱うかを説明します。翻訳と英語版が異なる場合は英語版が優先します。</p>
+      <p>本プライバシーポリシーは、Suwon Ham（함수원）が運営するTory Labs（以下「当社」）が、ウェブサイト、製品、サービスで個人情報をどう扱うかを説明します。本ポリシーはEU一般データ保護規則（GDPR）、カリフォルニア州消費者プライバシー法（CCPA/CPRA）、韓国個人情報保護法（PIPA, 개인정보 보호법）に準拠します。翻訳と英語版が異なる場合は英語版が優先します。</p>
 
-      <h2>このウェブサイト</h2>
+      <h2>1. 当社について</h2>
+      <p>Tory Labsは、Suwon Ham（함수원）が運営する個人事業です。ソフトウェア製品（Vicaターミナルアプリ、Voin音声文字起こし・要約アプリ）と、ユーザーがGoogleサービスにサインインしアクセスできるGoogleアプリ（&quot;bymin&quot;、Tory Labs運営）をウェブ版とデスクトップ版で提供しています。</p>
+      <p><strong>お問い合わせ:</strong> {mail}</p>
+
+      <h2>2. 収集する情報</h2>
+
+      <h3>2.1 このウェブサイト</h3>
       <p>torylabs.devは個人データを収集しません。Cookie、アクセス解析、トラッキングは使いません。メールをいただいた場合、その内容とアドレスは返信のためだけに使います。</p>
 
-      <h2>当社の製品</h2>
-      <p>当社の製品は、できる限りユーザーのデバイス上で動くよう作られています。</p>
+      <h3>2.2 アカウント情報</h3>
+      <p>当社のOAuthアプリでGoogleサインインを利用すると、次を収集します：</p>
       <ul>
-        <li><strong>vica</strong>はお使いのパソコンで動きます。コードとプロンプトは、パソコンから利用中のエージェント提供元（Anthropic、OpenAI、Google、xAI、Metaなど）へ、その提供元の規約のもとで送られ、当社のサーバーは通りません。更新の確認のため、vicaはプラットフォーム、CPUアーキテクチャ、バージョンをvica.torylabs.devに送ります。プランの使用量を表示するため、vicaは各エージェントCLIがパソコンに保管しているサインイントークンを読み取り、そのエージェントの提供元にのみ送信します。トークンを保存したり、他の場所に送信したりしません。</li>
-        <li><strong>voin</strong>は音声、文字起こし、会議メモをパソコン上で処理します。音声や文字起こしを当社のサーバーに送りません。任意の第三者サービスやモデルを有効にした場合、送るデータにはその提供元の規約とプライバシーポリシーが適用されます。</li>
-        <li><strong>vibe</strong>は、すでにお使いのAIコーディングツールと一緒にローカルで動きます。vibeを通じてコードやプロジェクトのデータを収集しません。</li>
-        <li><strong>Tory</strong>には、サービス内に独自のプライバシー通知がある場合があり、本ポリシーに加えて適用されます。</li>
+        <li>メールアドレス</li>
+        <li>氏名とプロフィール情報</li>
+        <li>GoogleアカウントユーザーID</li>
+      </ul>
+      <p>サインインセッションの管理にはFirebase Authenticationを使います。</p>
+
+      <h3>2.3 Googleユーザーデータ</h3>
+      <p>当社のGoogleアプリ（&quot;bymin&quot;、Tory Labs運営）は次のGoogle APIとスコープへのアクセスを要求します。<strong>すべてのアクセスは、ユーザーが明示的に要求した機能を提供するためだけに使います。</strong>Googleデータを販売したり、広告目的で共有したり、汎用的なAI・機械学習モデルの学習に使ったりしません。</p>
+
+      <p><strong>基本ID・プロフィール（openid、userinfo.email、userinfo.profile）:</strong> サインインと、アプリ内での氏名表示に使います。</p>
+
+      <p><strong>Google Drive（drive.file）:</strong> 当社アプリが作成したファイル、またはユーザーがファイルピッカーで明示的に開いた・選択したファイルのみにアクセスします。Drive全体へのアクセスはありません。ファイル操作（文書を開く、ファイルを保存するなど）をリクエストしたときのみ使います。</p>
+
+      <p><strong>Google Calendar（calendar）:</strong> カレンダー予定の表示と管理ができます。カレンダー機能（予定表示、イベント作成など）をリクエストしたときのみ使います。</p>
+
+      <p><strong>Google Sheets（spreadsheets）とGoogle Docs（documents）:</strong> 所有または権限のあるスプレッドシートや文書の読み取り・編集ができます。文書・スプレッドシート操作をリクエストしたときのみ使います。</p>
+
+      <p><strong>YouTube（youtube、youtube.upload）:</strong> 動画のアップロード、チャンネル管理、YouTubeコンテンツとのやり取りをユーザーに代わって実行できます。動画アップロードまたはチャンネル管理機能をリクエストしたときのみ使います。</p>
+
+      <p><strong>YouTube Analytics（yt-analytics.readonly、yt-analytics-monetary.readonly）:</strong> YouTubeチャンネルのアナリティクスと収益化レポートを表示できます。アナリティクス機能をリクエストしたときのみ使います。アナリティクスデータは保存しません。</p>
+
+      <p className="font-semibold">Tory LabsによるGoogle APIから受信した情報の利用と転送は、{googlePolicy}（Limited Use要件を含む）に準拠します。</p>
+
+      <p><strong>人間によるアクセスなし:</strong> セキュリティ（不正利用調査など）、法令遵守、またはユーザーの明示的同意（開始したカスタマーサポートなど）が必要な場合を除き、当社はGoogleデータを人間が読むことはしません。</p>
+
+      <h3>2.4 利用・デバイスデータ</h3>
+      <ul>
+        <li><strong>vica</strong>は、更新確認のためプラットフォーム・CPUアーキテクチャ・バージョンをvica.torylabs.devに送ります。プラン使用量を表示するため、各エージェントCLIがローカルに保管したサインイントークンを読み取り、そのエージェント提供元（Anthropic、OpenAI、Google、xAI、Metaなど）にのみ送信します。トークンはサーバーに保存されません。</li>
+        <li><strong>voin</strong>は音声・文字起こしをローカルで処理します。第三者サービスを有効にしない限り、音声・文字起こしデータは当社に送られません。有効にした場合、その提供元の規約が適用されます。</li>
+        <li>サービスの維持・改善のため、IPアドレス、ブラウザ種別、OS、エラーログなどの技術情報を収集することがあります。</li>
       </ul>
 
-      <div hidden>
-      <h2>vica 中継サブスクリプション（準備中）</h2>
-      <p>サブスクリプションにアカウントは不要です。</p>
+      <h3>2.5 Cookie</h3>
+      <p>当社ウェブサイトはCookieを使いません。認証サービス（Firebase）はサインイン機能に必要なセッションCookieを使うことがあります。</p>
+
+      <h2>3. 情報の利用方法</h2>
+      <p>収集した情報は次の目的で使います：</p>
       <ul>
-        <li><strong>支払い。</strong>当社の販売者（Merchant of Record）であるPaddle.comが、{paddlePolicy}に基づいて支払い情報、メールアドレス、請求国を収集します。当社がカード情報を見ることはありません。</li>
-        <li><strong>当社が保存するもの。</strong>サブスクリプションキーと、Paddleから受け取るサブスクリプションID、顧客ID、購読状態、次回請求日。これらはホスティング事業者のCloudflareに保存されます。</li>
-        <li><strong>メールアドレス。</strong>購読開始時に一度だけPaddleからメールアドレスを取得し、メール配信事業者のResendを通じてキーを送ります。メールアドレスは保存しません。紛失したキーを再取得する際に入力したメールアドレスと取引IDはPaddleで照合し、保存しません。</li>
-        <li><strong>保存期間。</strong>購読が続く間は記録を保存します。購読終了後に削除を希望する場合はメールでご連絡ください。</li>
+        <li>製品・サービスの提供と運営</li>
+        <li>本人確認とセッション管理</li>
+        <li>リクエストされた操作（Drive、Calendar、YouTubeデータの表示、ユーザーに代わる操作など）の実行</li>
+        <li>サービス関連連絡の送信（サブスクリプションキー、更新情報など）</li>
+        <li>セキュリティ確保、不正・悪用の防止</li>
+        <li>法的義務の履行</li>
+      </ul>
+      <p>個人情報を広告、第三者へのマーケティング、汎用的なAI/MLモデルの学習に使うことはありません。</p>
+
+      <h2>4. 処理の法的根拠（GDPR）</h2>
+      <p>欧州経済領域（EEA）・英国・スイスのユーザーに対し、当社の法的根拠は：</p>
+      <ul>
+        <li><strong>同意:</strong> Googleアカウントへのアクセスを承認するとき、明示的に同意いただきます。</li>
+        <li><strong>契約:</strong> リクエストされたサービスの提供に処理が必要です。</li>
+        <li><strong>正当な利益:</strong> サービスの維持・改善のため技術データ（エラーログ、更新確認など）を処理します。ユーザーの権利とのバランスを考慮します。</li>
+        <li><strong>法的義務:</strong> 法令で求められる場合（適法な要請への対応など）に処理します。</li>
       </ul>
 
-      </div>
-      <h2>ソーシャルメディア投稿ツール</h2>
-      <p>Tory Labsは、アカウント所有者に代わってソーシャルメディアにコンテンツを投稿する自動化ツールを運用しています。</p>
-      <p><strong>アクセスする情報。</strong>各プラットフォームのOAuthで明示的に許可された場合、当社のアプリケーションは次にアクセスすることがあります。</p>
+      <h2>5. 共有と第三者サービス</h2>
+      <p>データは以下の通りのみ共有します。個人情報を販売しません。</p>
       <ul>
-        <li>連携したプラットフォーム（LinkedIn、Instagram、YouTube、X、Threadsなど）の基本プロフィール情報（名前、アカウント／プロフィールIDなど）。</li>
-        <li>連携したアカウントで、ユーザーに代わって投稿、画像、動画を作成・公開する権限。</li>
+        <li><strong>Google / Firebase:</strong> サインイン管理にFirebase Authentication（Googleサービス）を使います。OAuthフローと認証の一環として、Googleはメールとプロフィールを受け取ります。</li>
+        <li><strong>Cloudflare:</strong> ウェブサイトとサービスはCloudflareでホストされています。Cloudflareはホスティングとセキュリティサービスの一環として技術データ（IPアドレスなど）を処理することがあります。<a href="https://www.cloudflare.com/privacypolicy/" target="_blank" rel="noopener noreferrer">Cloudflareプライバシーポリシー</a>を参照。</li>
+        <li><strong>AIとエージェント提供元:</strong> vicaの利用時、プロンプトとコードは選択した提供元（Anthropic、OpenAI、Google、xAI、Metaなど）に、それぞれの規約のもとで直接送られます。当社は仲介しません。</li>
+        <li><strong>ソーシャルメディアプラットフォーム:</strong> 投稿ツール利用時、連携したプラットフォーム（LinkedIn、Instagram、YouTube、X、Threads）に、承認された操作のみアクセス・投稿します。</li>
+        <li><strong>Paddle.com:</strong> サブスクリプション決済（将来）では、PaddleがMerchant of Recordとして{paddlePolicy}のもと支払い情報を収集します。当社は購読状態を受け取りますが、カード情報は見ません。</li>
+        <li><strong>法執行機関・法的要件:</strong> 法令、裁判所命令、当社または他者の安全を守るために必要な場合、情報を開示することがあります。</li>
       </ul>
-      <p><strong>利用方法。</strong>このアクセスは、ユーザーが作成し承認したコンテンツを投稿するためだけに使います。データを第三者に販売、貸与、共有せず、広告やプロファイリングにも使いません。</p>
-      <p><strong>データの保存。</strong>アクセストークンは安全に保存し、許可された操作のためだけに使います。サービスの運用に必要なものだけを保持し、承認済みの投稿に必要な範囲を超えてソーシャルアカウントの内容を保存しません。</p>
-      <p><strong>ユーザーの管理。</strong>連携したプラットフォームの設定から、いつでもアプリケーションのアクセスを取り消せます（例：LinkedInでは 設定 → データのプライバシー → 許可されたサービス）。取り消すと以後のすべての操作が直ちに止まります。</p>
-      <p><strong>第三者プラットフォーム。</strong>ソーシャルプラットフォームを連携した場合、その利用にはそのプラットフォーム自身のプライバシーポリシーと規約が適用されます。当社は許可された範囲内でのみ動作します。</p>
 
-      <h2>変更</h2>
-      <p>本ポリシーは随時更新することがあります。変更はこのページに掲載し「最終更新」日を改めた時点で効力を持ちます。</p>
+      <h2>6. 国際データ転送</h2>
+      <p>データは、当社のサービス提供者が運営する米国その他の国を含む、ユーザー所在国外で転送・処理されることがあります。EEA・英国・スイスからデータを転送する場合、標準契約条項やEU-米国データプライバシーフレームワーク（該当する場合）などの適切な保護措置を講じます。</p>
 
-      <h2>お問い合わせ</h2>
-      <p>本ポリシーに関するご質問は{mail}までご連絡ください。</p>
+      <h2>7. データ保存と削除</h2>
+      <p>データはサービス提供または法的義務履行に必要な期間のみ保存します。</p>
+      <ul>
+        <li><strong>アカウントとGoogleアクセストークン:</strong> サインイン状態でアプリを承認している間は保存します。いつでも{googlePermissions}から取り消せます。</li>
+        <li><strong>サブスクリプション記録（将来）:</strong> 購読が有効な間は保存します。解約後は{mail}にリクエストすることで削除できます。</li>
+        <li><strong>技術ログ:</strong> 通常はセキュリティとトラブルシューティングのため限られた期間（例：90日）保存します。</li>
+      </ul>
+      <p><strong>データ削除方法:</strong> 個人情報の削除をリクエストするには{mail}にメールしてください。確認後、法令で保存が義務付けられている場合を除き30日以内に削除します。</p>
+
+      <h2>8. セキュリティ</h2>
+      <p>データを保護するため、転送時の暗号化（TLS/HTTPS）、安全なトークン保存、アクセス制御、定期的なセキュリティレビューなど、業界標準の技術的・組織的対策を実施しています。ただし、どの転送・保存方法も100%安全ではありません。アカウント認証情報の機密保持はユーザーの責任です。</p>
+
+      <h2>9. ユーザーの権利</h2>
+      
+      <h3>9.1 GDPR権利（EEA・英国・スイス）</h3>
+      <p>以下の権利があります：</p>
+      <ul>
+        <li><strong>アクセス:</strong> 個人データのコピーをリクエスト。</li>
+        <li><strong>訂正:</strong> 不正確または不完全なデータの修正。</li>
+        <li><strong>削除:</strong> データの削除をリクエスト（&quot;忘れられる権利&quot;）。</li>
+        <li><strong>制限:</strong> データ処理の制限をリクエスト。</li>
+        <li><strong>データポータビリティ:</strong> 構造化され一般的に使われる形式でデータを受け取る。</li>
+        <li><strong>異議申立:</strong> 正当な利益に基づく処理に異議を唱える。</li>
+        <li><strong>同意の撤回:</strong> いつでも同意を撤回（例：{googlePermissions}からGoogleアクセスを取り消す）。</li>
+        <li><strong>苦情申立:</strong> 権利が侵害されたと思う場合、現地のデータ保護機関に申し立て。</li>
+      </ul>
+
+      <h3>9.2 CCPA/CPRA権利（カリフォルニア）</h3>
+      <p>カリフォルニア州居住者は以下の権利があります：</p>
+      <ul>
+        <li><strong>知る権利:</strong> 過去12か月に収集・利用・共有・販売された個人情報の開示をリクエスト。</li>
+        <li><strong>削除:</strong> 個人情報の削除をリクエスト。</li>
+        <li><strong>訂正:</strong> 不正確な個人情報の訂正をリクエスト。</li>
+        <li><strong>オプトアウト:</strong> 当社は個人情報をクロスコンテキストでの行動広告のために販売・共有しません。</li>
+        <li><strong>差別禁止:</strong> 権利行使によって差別されません。</li>
+        <li><strong>機密個人情報の利用制限:</strong> サービス提供に必要な範囲を超えて機密個人情報を使いません。</li>
+      </ul>
+
+      <h3>9.3 PIPA権利（韓国、개인정보 보호법）</h3>
+      <p>韓国ユーザー（대한민국 이용자）は以下の権利があります：</p>
+      <ul>
+        <li>個人情報へのアクセスとコピー取得（개인정보 열람 및 제공 요구）</li>
+        <li>不正確な個人情報の訂正・更新（개인정보 정정 요구）</li>
+        <li>個人情報の削除リクエスト（개인정보 삭제 요구）</li>
+        <li>処理の停止リクエスト（개인정보 처리정지 요구）</li>
+        <li>いつでも同意の撤回（동의 철회）</li>
+      </ul>
+      <p>GDPR、CCPA/CPRA、またはPIPAに基づく権利を行使するには、{mail}にメールしてください。適用法で求められる期限（通常30日以内）に対応します。</p>
+
+      <h2>10. 子どものプライバシー</h2>
+      <p>当社のサービスは13歳未満（EEAでは16歳未満）の子どもを対象としていません。子どもの個人情報を意図的に収集しません。収集したことがわかった場合は速やかに削除します。子どもの情報を収集したと思われる場合は{mail}までご連絡ください。</p>
+
+      <h2>11. 本ポリシーの変更</h2>
+      <p>実務、法的要件、サービス機能の変化を反映するため、本プライバシーポリシーを随時更新することがあります。変更はこのページに掲載し「最終更新」日を改めた時点で効力を持ちます。重要な変更を行う場合、適用法で求められる通知（メールまたはウェブサイトの目立つ通知など）を行います。変更後も引き続きサービスを利用することで、変更を受諾したものとみなします。</p>
+
+      <h2>12. お問い合わせ</h2>
+      <p>本プライバシーポリシーに関する質問、権利行使、データ削除リクエストは、以下までご連絡ください：</p>
+      <p><strong>メール:</strong> {mail}<br />
+      <strong>データ保護担当:</strong> {mail}</p>
+      <p>適用法で求められる期限内にお問い合わせに対応します。</p>
     </>
   ),
   ko: (
     <>
-      <p>이 개인정보처리방침은 Tory Labs(&quot;저희&quot;)가 웹사이트, 제품, 콘텐츠 자동화 도구에서 정보를 어떻게 다루는지 설명합니다. 번역본과 영문본이 다르면 영문본을 따릅니다.</p>
+      <p>이 개인정보처리방침은 Suwon Ham (함수원)이 운영하는 Tory Labs(&quot;저희&quot;, &quot;당사&quot;)가 웹사이트, 제품, 서비스에서 개인정보를 어떻게 처리하는지 설명합니다. 본 방침은 EU 일반 데이터 보호 규정(GDPR), 캘리포니아 소비자 개인정보 보호법(CCPA/CPRA), 대한민국 개인정보 보호법(PIPA)을 준수합니다. 번역본과 영문본이 다르면 영문본을 따릅니다.</p>
 
-      <h2>이 웹사이트</h2>
-      <p>torylabs.dev는 개인정보를 수집하지 않습니다. 쿠키, 분석 도구, 추적을 쓰지 않습니다. 메일을 보내시면 그 내용과 주소는 답장에만 씁니다.</p>
+      <h2>1. 사업자 정보</h2>
+      <p>Tory Labs는 Suwon Ham (함수원)이 운영하는 개인사업자입니다. 소프트웨어 제품(Vica 터미널 앱, Voin 음성인식·요약 앱)과 웹 및 데스크톱 클라이언트에서 Google 서비스 로그인 및 접근을 가능하게 하는 Google OAuth 애플리케이션(&quot;bymin&quot;, Tory Labs 운영)을 제공합니다.</p>
+      <p><strong>연락처:</strong> {mail}</p>
 
-      <h2>저희 제품</h2>
-      <p>저희 제품은 가능한 한 사용자의 기기에서 돌아가도록 만듭니다.</p>
+      <h2>2. 수집하는 정보</h2>
+
+      <h3>2.1 이 웹사이트</h3>
+      <p>torylabs.dev는 개인정보를 수집하지 않습니다. 쿠키, 분석 도구, 추적을 사용하지 않습니다. 이메일을 보내시면 그 내용과 주소는 답장 목적으로만 사용합니다.</p>
+
+      <h3>2.2 계정 정보</h3>
+      <p>Google OAuth 앱으로 로그인하시면 다음 정보를 수집합니다:</p>
       <ul>
-        <li><strong>vica</strong>는 사용자의 컴퓨터에서 돌아갑니다. 코드와 프롬프트는 컴퓨터에서 사용 중인 에이전트 제공사(Anthropic, OpenAI, Google, xAI, Meta 등)로, 그 회사의 약관에 따라 바로 가며 저희 서버를 거치지 않습니다. 업데이트를 확인하려고 vica는 플랫폼, CPU 종류, 버전을 vica.torylabs.dev에 보냅니다. 요금제 사용량을 보여 주려고 vica는 각 에이전트 CLI가 컴퓨터에 보관한 로그인 토큰을 읽어 그 에이전트 제공사로만 보냅니다. 토큰을 저장하거나 다른 곳으로 보내지 않습니다.</li>
-        <li><strong>voin</strong>은 소리, 받아쓰기, 회의록을 컴퓨터 안에서 처리합니다. 소리나 받아쓴 글을 저희 서버로 보내지 않습니다. 선택 사항인 제3자 서비스나 모델을 켜면, 그곳에 보내는 데이터에는 그 제공사의 약관과 개인정보처리방침이 적용됩니다.</li>
-        <li><strong>vibe</strong>는 이미 쓰고 있는 AI 코딩 도구와 함께 로컬에서 돌아갑니다. vibe로 코드나 프로젝트 데이터를 수집하지 않습니다.</li>
-        <li><strong>Tory</strong>는 서비스 안에 별도의 개인정보 안내가 있을 수 있으며, 이 방침과 함께 적용됩니다.</li>
+        <li>이메일 주소</li>
+        <li>이름 및 프로필 정보</li>
+        <li>Google 계정 사용자 ID</li>
+      </ul>
+      <p>로그인 세션 관리에는 Firebase Authentication을 사용합니다.</p>
+
+      <h3>2.3 Google 사용자 데이터</h3>
+      <p>저희 Google OAuth 앱(&quot;bymin&quot;, Tory Labs 운영)은 다음 Google API와 범위(scope)에 대한 접근을 요청합니다. <strong>모든 접근은 사용자가 명시적으로 요청한 기능을 제공하기 위한 목적으로만 사용됩니다.</strong> Google 데이터를 판매하거나, 광고 목적으로 공유하거나, 범용 AI/머신러닝 모델 학습에 사용하지 않습니다.</p>
+
+      <p><strong>기본 신원 및 프로필 (openid, userinfo.email, userinfo.profile):</strong> 로그인 및 앱 내 이름 표시에 사용합니다.</p>
+
+      <p><strong>Google Drive (drive.file):</strong> 저희 앱이 생성한 파일 또는 사용자가 파일 선택기를 통해 명시적으로 열거나 선택한 파일에만 접근합니다. Drive 전체에 대한 접근 권한은 없습니다. 파일 작업(문서 열기, 파일 저장 등)을 요청할 때만 사용합니다.</p>
+
+      <p><strong>Google Calendar (calendar):</strong> 캘린더 일정 보기 및 관리를 할 수 있습니다. 캘린더 기능(일정 보기, 이벤트 생성 등)을 요청할 때만 사용합니다.</p>
+
+      <p><strong>Google Sheets (spreadsheets) 및 Google Docs (documents):</strong> 소유하거나 접근 권한이 있는 스프레드시트 및 문서를 읽고 편집할 수 있습니다. 문서 또는 스프레드시트 작업을 요청할 때만 사용합니다.</p>
+
+      <p><strong>YouTube (youtube, youtube.upload):</strong> 동영상 업로드, 채널 관리, YouTube 콘텐츠와의 상호작용을 사용자 대신 수행할 수 있습니다. 동영상 업로드 또는 채널 관리 기능을 요청할 때만 사용합니다.</p>
+
+      <p><strong>YouTube Analytics (yt-analytics.readonly, yt-analytics-monetary.readonly):</strong> YouTube 채널의 분석 및 수익화 리포트를 볼 수 있습니다. 분석 기능을 요청할 때만 사용합니다. 분석 데이터는 저장하지 않습니다.</p>
+
+      <p className="font-semibold">Tory Labs가 Google API로부터 받은 정보의 사용 및 전송은 {googlePolicy}(제한적 사용 요건 포함)를 준수합니다.</p>
+
+      <p><strong>사람의 접근 금지:</strong> 보안(악용 조사 등), 법적 준수, 또는 사용자의 명시적 동의(고객 지원 요청 등)가 필요한 경우를 제외하고, 사람이 직접 Google 데이터를 열람하지 않습니다.</p>
+
+      <h3>2.4 사용 및 기기 데이터</h3>
+      <ul>
+        <li><strong>vica</strong>는 업데이트 확인을 위해 플랫폼, CPU 아키텍처, 버전을 vica.torylabs.dev로 보냅니다. 요금제 사용량 표시를 위해 각 에이전트 CLI가 로컬 컴퓨터에 저장한 로그인 토큰을 읽어, 해당 에이전트 제공사(Anthropic, OpenAI, Google, xAI, Meta 등)로만 전송합니다. 토큰은 저희 서버에 저장되지 않습니다.</li>
+        <li><strong>voin</strong>은 음성 및 문자 변환을 로컬에서 처리합니다. 제3자 서비스를 활성화하지 않는 한 음성 또는 문자 변환 데이터를 받지 않습니다. 활성화한 경우 해당 제공사의 약관이 적용됩니다.</li>
+        <li>서비스 유지 및 개선을 위해 IP 주소, 브라우저 종류, 운영체제, 오류 로그 등의 기술 정보를 수집할 수 있습니다.</li>
       </ul>
 
-      <div hidden>
-      <h2>vica 중계 구독 (준비 중)</h2>
-      <p>구독에는 계정이 필요 없습니다.</p>
+      <h3>2.5 쿠키</h3>
+      <p>저희 웹사이트는 쿠키를 사용하지 않습니다. 인증 서비스(Firebase)는 로그인 기능에 필요한 세션 쿠키를 사용할 수 있습니다.</p>
+
+      <h2>3. 정보 사용 목적</h2>
+      <p>수집한 정보는 다음 목적으로 사용합니다:</p>
       <ul>
-        <li><strong>결제.</strong> 저희 판매자(Merchant of Record)인 Paddle.com이 {paddlePolicy}에 따라 결제 정보, 이메일, 청구 국가를 수집합니다. 저희는 카드 정보를 보지 않습니다.</li>
-        <li><strong>저희가 보관하는 것.</strong> 구독 키와, Paddle에서 받은 구독 ID, 고객 ID, 구독 상태, 다음 청구일. 호스팅 업체인 Cloudflare에 저장됩니다.</li>
-        <li><strong>이메일.</strong> 구독이 시작될 때 Paddle에서 이메일을 한 번 받아, 메일 발송 업체인 Resend로 키를 보냅니다. 이메일은 저장하지 않습니다. 잃어버린 키를 찾을 때 입력한 이메일과 거래 번호는 Paddle에서 확인만 하고 저장하지 않습니다.</li>
-        <li><strong>보관 기간.</strong> 구독이 있는 동안 기록을 보관합니다. 구독이 끝난 뒤 삭제를 원하시면 메일로 알려 주세요.</li>
+        <li>제품 및 서비스 제공 및 운영</li>
+        <li>사용자 본인 확인 및 세션 관리</li>
+        <li>사용자가 요청한 작업 수행(Drive, Calendar, YouTube 데이터 표시 또는 사용자를 대신한 작업 수행 등)</li>
+        <li>서비스 관련 통신 전송(구독 키, 업데이트 등)</li>
+        <li>보안 보장 및 사기·악용 방지</li>
+        <li>법적 의무 이행</li>
+      </ul>
+      <p>개인정보를 광고, 제3자 마케팅, 범용 AI/ML 모델 학습에 사용하지 않습니다.</p>
+
+      <h2>4. 처리의 법적 근거 (GDPR)</h2>
+      <p>유럽 경제 지역(EEA), 영국, 스위스 사용자에 대한 법적 근거:</p>
+      <ul>
+        <li><strong>동의:</strong> Google 계정 접근을 승인할 때 명시적으로 동의합니다.</li>
+        <li><strong>계약:</strong> 사용자가 요청한 서비스 제공에 처리가 필요합니다.</li>
+        <li><strong>정당한 이익:</strong> 서비스 유지 및 개선을 위해 기술 데이터(오류 로그, 업데이트 확인 등)를 처리하며, 사용자의 권리와 균형을 맞춥니다.</li>
+        <li><strong>법적 의무:</strong> 법률에 따라 요구될 때(합법적 요청 대응 등) 처리합니다.</li>
       </ul>
 
-      </div>
-      <h2>소셜 미디어 게시 도구</h2>
-      <p>Tory Labs는 계정 소유자를 대신해 소셜 미디어에 콘텐츠를 게시하는 자동화 도구를 운영합니다.</p>
-      <p><strong>접근하는 정보.</strong> 각 플랫폼의 OAuth로 명시적으로 허락하면, 저희 애플리케이션은 다음에 접근할 수 있습니다.</p>
+      <h2>5. 공유 및 제3자 서비스</h2>
+      <p>데이터는 아래와 같이만 공유합니다. 개인정보를 판매하지 않습니다.</p>
       <ul>
-        <li>연결한 플랫폼(LinkedIn, Instagram, YouTube, X, Threads 등)의 기본 프로필 정보(이름, 계정·프로필 ID 등).</li>
-        <li>연결한 계정에서 사용자를 대신해 게시물, 이미지, 동영상을 만들고 게시할 권한.</li>
+        <li><strong>Google / Firebase:</strong> 로그인 관리에 Firebase Authentication(Google 서비스)을 사용합니다. OAuth 흐름 및 인증의 일환으로 Google이 이메일과 프로필을 받습니다.</li>
+        <li><strong>Cloudflare:</strong> 웹사이트 및 서비스는 Cloudflare에서 호스팅됩니다. Cloudflare는 호스팅 및 보안 서비스의 일환으로 기술 데이터(IP 주소 등)를 처리할 수 있습니다. <a href="https://www.cloudflare.com/privacypolicy/" target="_blank" rel="noopener noreferrer">Cloudflare 개인정보처리방침</a> 참조.</li>
+        <li><strong>AI 및 에이전트 제공사:</strong> vica 사용 시 프롬프트와 코드는 선택한 제공사(Anthropic, OpenAI, Google, xAI, Meta 등)로 각각의 약관에 따라 직접 전송됩니다. 저희는 중개하지 않습니다.</li>
+        <li><strong>소셜 미디어 플랫폼:</strong> 게시 도구 사용 시 연결한 플랫폼(LinkedIn, Instagram, YouTube, X, Threads)에 승인한 작업만 접근 및 게시합니다.</li>
+        <li><strong>Paddle.com:</strong> 구독 결제(향후)에서는 Paddle이 Merchant of Record로서 {paddlePolicy}에 따라 결제 정보를 수집합니다. 저희는 구독 상태를 받지만 카드 정보는 보지 않습니다.</li>
+        <li><strong>법 집행 기관 및 법적 요구사항:</strong> 법률, 법원 명령, 또는 당사 또는 타인의 안전을 보호하기 위해 필요한 경우 정보를 공개할 수 있습니다.</li>
       </ul>
-      <p><strong>쓰는 방법.</strong> 이 접근은 사용자가 만들고 승인한 콘텐츠를 게시하는 데만 씁니다. 데이터를 제3자에게 팔거나 빌려주거나 공유하지 않고, 광고나 프로파일링에 쓰지 않습니다.</p>
-      <p><strong>데이터 저장.</strong> 액세스 토큰은 안전하게 저장하고 허락받은 작업에만 씁니다. 서비스 운영에 필요한 것만 보관하며, 승인한 게시에 필요한 범위를 넘어 소셜 계정의 내용을 저장하지 않습니다.</p>
-      <p><strong>사용자의 통제.</strong> 연결한 플랫폼의 설정에서 언제든 애플리케이션의 접근을 거둘 수 있습니다(예: LinkedIn은 설정 → 데이터 개인정보 → 허용된 서비스). 거두면 이후의 모든 작업이 바로 멈춥니다.</p>
-      <p><strong>제3자 플랫폼.</strong> 소셜 플랫폼을 연결하면, 그 이용에는 해당 플랫폼의 개인정보처리방침과 약관이 적용됩니다. 저희는 허락받은 범위 안에서만 움직입니다.</p>
 
-      <h2>변경</h2>
-      <p>이 방침은 수시로 바뀔 수 있습니다. 변경은 이 페이지에 게시하고 &quot;최종 수정&quot; 날짜를 고친 때부터 효력이 있습니다.</p>
+      <h2>6. 국제 데이터 전송</h2>
+      <p>데이터는 사용자의 거주 국가 외, 미국 및 저희 서비스 제공업체가 운영하는 기타 국가로 전송 및 처리될 수 있습니다. EEA, 영국, 스위스에서 데이터를 전송할 때는 표준 계약 조항 또는 EU-미국 데이터 프라이버시 프레임워크(해당되는 경우) 등의 적절한 보호 조치를 사용합니다.</p>
 
-      <h2>문의</h2>
-      <p>이 방침에 관한 문의는 {mail}로 보내 주세요.</p>
+      <h2>7. 데이터 보관 및 삭제</h2>
+      <p>데이터는 서비스 제공 또는 법적 의무 이행에 필요한 기간 동안만 보관합니다.</p>
+      <ul>
+        <li><strong>계정 및 Google 액세스 토큰:</strong> 로그인 상태로 앱을 승인하는 동안 보관합니다. {googlePermissions}에서 언제든 취소할 수 있습니다.</li>
+        <li><strong>구독 기록(향후):</strong> 구독이 활성화된 동안 보관합니다. 해지 후 {mail}로 삭제를 요청할 수 있습니다.</li>
+        <li><strong>기술 로그:</strong> 보안 및 문제 해결을 위해 일반적으로 제한된 기간(예: 90일) 동안 보관합니다.</li>
+      </ul>
+      <p><strong>데이터 삭제 방법:</strong> 개인정보 삭제를 요청하려면 {mail}로 이메일을 보내세요. 확인 후 법률에서 보관을 요구하는 경우를 제외하고 30일 이내에 삭제합니다.</p>
+
+      <h2>8. 보안</h2>
+      <p>데이터를 보호하기 위해 전송 시 암호화(TLS/HTTPS), 안전한 토큰 저장, 접근 제어, 정기 보안 검토 등 업계 표준 기술적·조직적 조치를 시행합니다. 그러나 어떤 전송 또는 저장 방법도 100% 안전하지 않습니다. 계정 인증 정보의 기밀 유지는 사용자의 책임입니다.</p>
+
+      <h2>9. 사용자의 권리</h2>
+      
+      <h3>9.1 GDPR 권리 (EEA, 영국, 스위스)</h3>
+      <p>다음 권리가 있습니다:</p>
+      <ul>
+        <li><strong>열람권:</strong> 개인정보 사본 요청.</li>
+        <li><strong>정정권:</strong> 부정확하거나 불완전한 데이터 수정.</li>
+        <li><strong>삭제권:</strong> 데이터 삭제 요청(&quot;잊혀질 권리&quot;).</li>
+        <li><strong>제한권:</strong> 데이터 처리 제한 요청.</li>
+        <li><strong>이동권:</strong> 구조화되고 일반적으로 사용되는 형식으로 데이터 수신.</li>
+        <li><strong>반대권:</strong> 정당한 이익에 기반한 처리에 반대.</li>
+        <li><strong>동의 철회:</strong> 언제든 동의 철회(예: {googlePermissions}에서 Google 접근 취소).</li>
+        <li><strong>불만 제기:</strong> 권리 침해 시 현지 데이터 보호 기관에 불만 제기.</li>
+      </ul>
+
+      <h3>9.2 CCPA/CPRA 권리 (캘리포니아)</h3>
+      <p>캘리포니아 거주자는 다음 권리가 있습니다:</p>
+      <ul>
+        <li><strong>알 권리:</strong> 지난 12개월간 수집·사용·공유·판매된 개인정보 공개 요청.</li>
+        <li><strong>삭제권:</strong> 개인정보 삭제 요청.</li>
+        <li><strong>정정권:</strong> 부정확한 개인정보 정정 요청.</li>
+        <li><strong>거부권:</strong> 저희는 크로스 컨텍스트 행동 광고를 위해 개인정보를 판매하거나 공유하지 않습니다.</li>
+        <li><strong>차별 금지:</strong> 권리 행사로 인한 차별을 받지 않습니다.</li>
+        <li><strong>민감 정보 사용 제한:</strong> 서비스 제공에 필요한 범위를 넘어 민감 정보를 사용하지 않습니다.</li>
+      </ul>
+
+      <h3>9.3 PIPA 권리 (대한민국, 개인정보 보호법)</h3>
+      <p>대한민국 이용자는 다음 권리가 있습니다:</p>
+      <ul>
+        <li>개인정보 열람 및 사본 제공 요구</li>
+        <li>부정확한 개인정보 정정 또는 갱신 요구</li>
+        <li>개인정보 삭제 요구</li>
+        <li>개인정보 처리정지 요구</li>
+        <li>언제든 동의 철회</li>
+      </ul>
+      <p>GDPR, CCPA/CPRA 또는 PIPA에 따른 권리를 행사하려면 {mail}로 이메일을 보내세요. 관련 법령에서 요구하는 기한(일반적으로 30일) 이내에 응답합니다.</p>
+
+      <h2>10. 아동의 개인정보</h2>
+      <p>저희 서비스는 만 13세 미만(EEA의 경우 만 16세 미만) 아동을 대상으로 하지 않습니다. 고의로 아동의 개인정보를 수집하지 않습니다. 수집한 사실을 알게 되면 즉시 삭제합니다. 아동의 정보를 수집했다고 생각되면 {mail}로 연락해 주세요.</p>
+
+      <h2>11. 본 방침의 변경</h2>
+      <p>저희 관행, 법적 요구사항, 서비스 기능의 변화를 반영하기 위해 본 개인정보처리방침을 수시로 업데이트할 수 있습니다. 변경은 이 페이지에 게시되고 &quot;최종 수정&quot; 날짜가 갱신된 시점에 효력이 발생합니다. 중요한 변경이 있을 경우 관련 법령에서 요구하는 대로 통지(이메일 또는 웹사이트의 눈에 띄는 공지)를 제공합니다. 변경 후 계속 서비스를 사용하면 변경 사항을 수락한 것으로 간주합니다.</p>
+
+      <h2>12. 문의</h2>
+      <p>본 개인정보처리방침에 대한 질문, 권리 행사, 데이터 삭제 요청은 아래로 연락해 주세요:</p>
+      <p><strong>이메일:</strong> {mail}<br />
+      <strong>개인정보 보호 담당:</strong> {mail}</p>
+      <p>관련 법령에서 요구하는 기한 내에 문의에 응답합니다.</p>
     </>
   ),
 };
 
 const description = {
-  "en": "How Tory Labs handles website data, local processing, external AI providers and product privacy.",
-  "ko": "Tory Labs 웹사이트와 제품의 개인정보 처리, 로컬 처리와 외부 AI 서비스 이용 방식을 설명합니다.",
-  "ja": "Tory Labsのウェブサイトと製品における個人情報、ローカル処理、外部AIサービスの利用について説明します。"
+  "en": "Tory Labs Privacy Policy: How we handle personal data, Google OAuth access, GDPR/CCPA/PIPA compliance, user rights, and data protection.",
+  "ko": "Tory Labs 개인정보처리방침: 개인정보 처리, Google OAuth 접근, GDPR/CCPA/PIPA 준수, 사용자 권리 및 데이터 보호 방식.",
+  "ja": "Tory Labsプライバシーポリシー：個人情報の取り扱い、Google OAuthアクセス、GDPR/CCPA/PIPA準拠、ユーザー権利とデータ保護。"
 };
 
 export function privacyMetadata(lang: Lang): Metadata {
