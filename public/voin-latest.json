@@ -1,11 +1,11 @@
 {
-  "version": "0.0.12",
-  "notes": "voin 0.0.12\n\n- 녹음을 끝낸 뒤 화자 정리와 요약이 진행되는 동안에도 바로 새 녹음을 시작할 수 있습니다. 앞 기록은 뒤에서 계속 정리되고, 정리가 끝날 때까지 그 기록의 제목·화자 변경과 다시 요약은 잠시 막아 둡니다.\n- 말소리가 불분명한 구간에서 용어 사전 목록이 그대로 받아쓰기 줄로 남던 문제를 고쳤습니다. 용어가 들어간 실제 말은 그대로 남습니다.\n- 막대 왼쪽에 창 닫기(빨강)·최소화(노랑)·확대(초록) 버튼을 넣었습니다. 닫아도 앱은 메뉴 막대에서 계속 실행되고, 확대는 기록·설정 판을 열었을 때 화면 높이로 키웁니다. 윈도우 메뉴와 ⌘M도 추가했고, 창의 최소 폭은 500으로 바뀌었습니다.\n- 녹음이 끝난 뒤 화자 분석·다시 받아쓰기·요약을 바로 할지 고를 수 있습니다. 설정 > 녹음 > '녹음이 끝나면 바로 정리'이며 기본은 꺼짐입니다. 꺼 두면 글과 녹음만 저장되고 목록에 '정리 전'이 붙습니다. 기록을 열어 '정리하기'를 누르면 그때 정리합니다. 회의가 이어질 때 정리하는 동안의 노트북 팬 소리가 다음 녹음에 섞이지 않습니다. 이전처럼 녹음이 끝나자마자 정리하려면 이 설정을 켜세요.\n- ChatGPT(Codex)·Grok 구독 로그인으로 요약할 수 있습니다. 터미널에서 `codex login`이나 `grok login`으로 로그인해 두면 voin이 그 로그인으로 바로 요약합니다. 도구는 설치했지만 로그인하지 않았다면 설정의 연결된 서비스에 '로그인' 버튼이 보입니다.\n- 요약 모델에 Antigravity(agy)와 Meta Muse API를 더했습니다. 직접 고른 요약 모델은 최근 목록에 없더라도 다른 모델로 바뀌지 않습니다.",
-  "pub_date": "2026-11-30T20:35:43.531Z",
+  "version": "0.0.13",
+  "notes": "voin 0.0.13\n\n- 받아쓰기 모델을 Cohere Transcribe 2.0 nano로 바꿨습니다. 정답 대본이 있는 시험 회의에서 글자 정확도가 96.5%로 이전 모델(92.8%)보다 높고, 처리 속도는 약 5배 빠릅니다. 업데이트한 뒤 설정 → 로컬 모델 설치 → 받아쓰기에서 새 모델(530MB)을 한 번 받아 주세요. 받기 전에는 받아쓰기를 할 수 없습니다.\n- 아무도 말하지 않을 때 \"네.\", \"감사합니다.\", \"Thank you.\" 같은 없는 말이 실시간 자막에 찍히던 문제를 줄였습니다. 이제 사람 목소리가 없는 소리 조각은 받아쓰지 않습니다.\n- 받아쓰기가 같은 말을 끝없이 되풀이한 줄은 되풀이 앞까지만 남깁니다. \"그 그 그 그\"처럼 말을 더듬은 곳은 한 번만 남기고 뒤의 말은 그대로 둡니다.\n- '정리 전' 기록을 나중에 '정리하기'로 정리하면, 회의 중 이름을 붙인 화상회의 쪽 발언이 지워지던 문제를 고쳤습니다. 화상회의 쪽 정리가 한 구간의 오류 때문에 통째로 빠지던 문제도 함께 고쳤습니다.\n- 정리를 마친 기록의 버튼 이름을 '다시 정리하기'로 바꿨습니다.\n- 설정을 '모델 연결', '용도별 모델', '녹음 뒤 정리'로 다시 나눴습니다. 요약, 외국어 번역, 아무 앱 받아쓰기의 다듬기에 쓸 모델을 따로 고를 수 있고, 쓰지 않는 서비스는 모델 연결에서 끌 수 있습니다.\n- 요약을 켜고 끄는 설정과 요약 모델 선택을 나눴습니다. '요약 문체 지침'에 문장 끝맺음, 호칭, 용어 풀이 같은 규칙을 적으면 요약이 그 규칙을 따릅니다.\n- Grok(xAI) 받아쓰기를 고를 수 있습니다. 녹음 중 실시간 자막과 녹음 뒤 받아쓰기·화자 분리를 각각 Grok으로 할 수 있고, 이때 회의 음성이 xAI로 전송됩니다. Grok 로그인이나 xAI API 키가 필요하며, 연결이 끊기거나 실패하면 이 PC의 모델로 이어서 처리합니다.",
+  "pub_date": "2026-12-11T05:34:14.867Z",
   "platforms": {
     "darwin-aarch64": {
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRUkVid2l0N1o0RnI3a0toSmU4RENjd1BMWHRlS05kV213OFB0V2p4bEs5WUMwWUs1alBZaU5SR1FXTG05amNTbEVIbXQrei81aE1YeE5YZzlIVDFSTkN4a2hvcStiYndNPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2MDcwOTQzCWZpbGU6dm9pbi0wLjAuMTItNTA2ZjUxZjgxNjU2LmFwcC50YXIuZ3oJdmVyc2lvbjowLjAuMTIKT2Z3WjU4NVVGWVVkdUphOHlnRkNhcVczK0VqMFkzTDR2RW9pZWRkZzA3OHd4WHQ1eWxnd1pzckswYVhhZXNLcXo2Q1JUYmF6Kzg4cDdiMWR0ZENrQXc9PQo=",
-      "url": "https://github.com/su-record/voin-releases/releases/download/v0.0.12/voin-0.0.12-506f51f81656.app.tar.gz"
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRUkVid2l0N1o0RnZvdHUxTTd3L2t1UXRYSS8rQ3N3aXRxczNBSTNSNit1QXRhWjFZOWlOTXlHZEZubXhPR09wdW1TWmxWWk1mQ3k2Um50dzN1T05IbXNUamVyVGZqMFFJPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2OTY3MjU0CWZpbGU6dm9pbi0wLjAuMTMtYzNmYmYxZGYxMDNkLmFwcC50YXIuZ3oJdmVyc2lvbjowLjAuMTMKdUJpOXBBaE5qNS9oWDM1dDJ2RWI4QVI1N0dvTWFGSXJsVmtBWkEzYzg4VGM3M3ZyaFd5V3RHTGhvYjhxQzcyRXI0OS85cnJaZkRpUUhHeW00YVczQ1E9PQo=",
+      "url": "https://github.com/su-record/voin-releases/releases/download/v0.0.13/voin-0.0.13-c3fbf1df103d.app.tar.gz"
     }
   }
 }
