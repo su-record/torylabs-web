@@ -34,33 +34,35 @@ const body: Record<Lang, React.ReactNode> = {
       </ul>
       <p>We use Firebase Authentication to manage sign-in sessions.</p>
 
-      <h3>2.3 Google User Data</h3>
-      <p>Our Google OAuth app (&quot;bymin&quot;, operated by Tory Labs) requests access to the following Google APIs and scopes. <strong>All access is used solely to provide user-facing features you explicitly request.</strong> We do not sell, share for advertising, or use your Google data to train generalized AI or machine learning models.</p>
+      <h3>2.3 Google User Data (bymin OAuth App)</h3>
+      <p>Our Google OAuth app (&quot;bymin&quot;, operated by Tory Labs) requests access to the following scopes <strong>solely for account identification and sign-in:</strong></p>
 
-      <p><strong>Basic Identity and Profile (openid, userinfo.email, userinfo.profile):</strong> Used to sign you in and display your name in the app.</p>
+      <p><strong>Basic Identity and Profile (openid, userinfo.email, userinfo.profile):</strong> Used to sign you in, display your name and profile picture in the app, and identify your account.</p>
 
-      <p><strong>Google Drive (drive.file):</strong> Allows access only to files that our app creates or that you explicitly open/select through the file picker. We do not have access to your entire Drive. Used only when you request file operations (e.g., opening a document, saving a file).</p>
+      <p>The &quot;bymin&quot; app does not request access to Gmail, Drive, Calendar, Sheets, Docs, YouTube, or any other Google service data.</p>
 
-      <p><strong>Google Calendar (calendar):</strong> Allows you to view and manage your calendar events. Used only when you request calendar features (e.g., viewing your schedule, creating events).</p>
-
-      <p><strong>Google Sheets (spreadsheets) and Google Docs (documents):</strong> Allows you to read and edit spreadsheets and documents you own or have access to. Used only when you request document or spreadsheet operations.</p>
-
-      <p><strong>YouTube (youtube, youtube.upload):</strong> Allows you to upload videos, manage your channel, and interact with YouTube content on your behalf. Used only when you request video upload or channel management features.</p>
-
-      <p><strong>YouTube Analytics (yt-analytics.readonly, yt-analytics-monetary.readonly):</strong> Allows you to view analytics and monetization reports for your YouTube channel. Used only when you request analytics features. We do not store your analytics data.</p>
+      <h3>2.4 Optional User-Configured Integrations</h3>
+      <p>Our products allow you to optionally connect Google services (such as Gmail, Google Drive, Google Calendar) using <strong>your own Google Cloud OAuth client</strong> that you create and control. When you configure such an integration:</p>
+      <ul>
+        <li><strong>You are the OAuth app owner.</strong> You create your own OAuth 2.0 client ID in your Google Cloud Console and provide it to our app. We do not control or have access to your OAuth client.</li>
+        <li><strong>Your credentials are stored encrypted.</strong> OAuth tokens and credentials are stored encrypted on a per-user basis and are never shared between users.</li>
+        <li><strong>Used only for features you request.</strong> We access data from the Google services you connect only to provide the specific features you explicitly request (e.g., reading your Gmail to display it, accessing Drive files you open).</li>
+        <li><strong>Not sold, not for ads, not for training AI.</strong> We do not sell your data, do not use it for advertising or cross-context behavioral advertising, and do not use it to train generalized AI or machine learning models.</li>
+        <li><strong>You control revocation.</strong> You can revoke access at any time via {googlePermissions} or by deleting the integration in our app.</li>
+      </ul>
 
       <p className="font-semibold">Tory Labs&apos; use and transfer of information received from Google APIs will adhere to the {googlePolicy}, including the Limited Use requirements.</p>
 
       <p><strong>No human access:</strong> We do not read your Google data with human eyes except when necessary for security (e.g., investigating abuse), legal compliance, or with your explicit consent (e.g., customer support you initiate).</p>
 
-      <h3>2.4 Usage and Device Data</h3>
+      <h3>2.5 Usage and Device Data</h3>
       <ul>
         <li><strong>vica</strong> sends its platform, CPU architecture, and version to vica.torylabs.dev to check for updates. It reads agent CLI sign-in tokens stored locally on your computer and sends each token only to that agent&apos;s provider (e.g., Anthropic, OpenAI, Google, xAI, Meta) to show plan usage; tokens are not stored on our servers.</li>
         <li><strong>voin</strong> processes audio and transcription locally. We do not receive your audio or transcript data unless you enable a third-party service, in which case that provider&apos;s terms apply.</li>
         <li>We may collect technical information such as IP address, browser type, operating system, and error logs to maintain and improve our services.</li>
       </ul>
 
-      <h3>2.5 Cookies</h3>
+      <h3>2.6 Cookies</h3>
       <p>Our website does not use cookies. Our authentication service (Firebase) may use session cookies necessary for sign-in functionality.</p>
 
       <h2>3. How We Use Your Information</h2>
@@ -68,7 +70,7 @@ const body: Record<Lang, React.ReactNode> = {
       <ul>
         <li>Provide and operate our products and services</li>
         <li>Authenticate your identity and manage your session</li>
-        <li>Perform actions you request (e.g., accessing your Drive, Calendar, YouTube data to display it to you or perform operations on your behalf)</li>
+        <li>Perform actions you request through optional user-configured integrations (e.g., accessing Google services you connect to display data or perform operations on your behalf)</li>
         <li>Send service-related communications (e.g., subscription keys, updates)</li>
         <li>Ensure security and prevent fraud or abuse</li>
         <li>Comply with legal obligations</li>
@@ -182,33 +184,35 @@ const body: Record<Lang, React.ReactNode> = {
       </ul>
       <p>サインインセッションの管理にはFirebase Authenticationを使います。</p>
 
-      <h3>2.3 Googleユーザーデータ</h3>
-      <p>当社のGoogleアプリ（&quot;bymin&quot;、Tory Labs運営）は次のGoogle APIとスコープへのアクセスを要求します。<strong>すべてのアクセスは、ユーザーが明示的に要求した機能を提供するためだけに使います。</strong>Googleデータを販売したり、広告目的で共有したり、汎用的なAI・機械学習モデルの学習に使ったりしません。</p>
+      <h3>2.3 Googleユーザーデータ（bymin OAuthアプリ）</h3>
+      <p>当社のGoogleアプリ（&quot;bymin&quot;、Tory Labs運営）は、<strong>アカウント識別とサインインのみを目的として</strong>次のスコープへのアクセスを要求します：</p>
 
-      <p><strong>基本ID・プロフィール（openid、userinfo.email、userinfo.profile）:</strong> サインインと、アプリ内での氏名表示に使います。</p>
+      <p><strong>基本ID・プロフィール（openid、userinfo.email、userinfo.profile）:</strong> サインイン、アプリ内での氏名とプロフィール画像の表示、アカウント識別に使います。</p>
 
-      <p><strong>Google Drive（drive.file）:</strong> 当社アプリが作成したファイル、またはユーザーがファイルピッカーで明示的に開いた・選択したファイルのみにアクセスします。Drive全体へのアクセスはありません。ファイル操作（文書を開く、ファイルを保存するなど）をリクエストしたときのみ使います。</p>
+      <p>&quot;bymin&quot;アプリは、Gmail、Drive、Calendar、Sheets、Docs、YouTubeその他のGoogleサービスデータへのアクセスを要求しません。</p>
 
-      <p><strong>Google Calendar（calendar）:</strong> カレンダー予定の表示と管理ができます。カレンダー機能（予定表示、イベント作成など）をリクエストしたときのみ使います。</p>
-
-      <p><strong>Google Sheets（spreadsheets）とGoogle Docs（documents）:</strong> 所有または権限のあるスプレッドシートや文書の読み取り・編集ができます。文書・スプレッドシート操作をリクエストしたときのみ使います。</p>
-
-      <p><strong>YouTube（youtube、youtube.upload）:</strong> 動画のアップロード、チャンネル管理、YouTubeコンテンツとのやり取りをユーザーに代わって実行できます。動画アップロードまたはチャンネル管理機能をリクエストしたときのみ使います。</p>
-
-      <p><strong>YouTube Analytics（yt-analytics.readonly、yt-analytics-monetary.readonly）:</strong> YouTubeチャンネルのアナリティクスと収益化レポートを表示できます。アナリティクス機能をリクエストしたときのみ使います。アナリティクスデータは保存しません。</p>
+      <h3>2.4 任意のユーザー設定統合</h3>
+      <p>当社の製品では、<strong>ユーザー自身が作成し管理するGoogle Cloud OAuthクライアント</strong>を使って、Googleサービス（Gmail、Google Drive、Google Calendarなど）を任意で連携できます。このような統合を設定した場合：</p>
+      <ul>
+        <li><strong>ユーザーがOAuthアプリの所有者です。</strong>ユーザー自身がGoogle Cloud Consoleで独自のOAuth 2.0クライアントIDを作成し、当社アプリに提供します。当社はそのOAuthクライアントを管理・アクセスしません。</li>
+        <li><strong>認証情報は暗号化して保存します。</strong>OAuthトークンと認証情報はユーザーごとに暗号化して保存され、ユーザー間で共有されません。</li>
+        <li><strong>リクエストされた機能のみに使います。</strong>連携したGoogleサービスのデータは、明示的にリクエストされた特定の機能を提供するためのみアクセスします（例：Gmailを読んで表示する、開いたDriveファイルにアクセスする）。</li>
+        <li><strong>販売しない、広告に使わない、AI学習に使わない。</strong>データを販売したり、広告やクロスコンテキストの行動広告に使ったり、汎用的なAI・機械学習モデルの学習に使ったりしません。</li>
+        <li><strong>ユーザーが取り消しを管理します。</strong>{googlePermissions}から、または当社アプリ内で統合を削除することで、いつでもアクセスを取り消せます。</li>
+      </ul>
 
       <p className="font-semibold">Tory LabsによるGoogle APIから受信した情報の利用と転送は、{googlePolicy}（Limited Use要件を含む）に準拠します。</p>
 
       <p><strong>人間によるアクセスなし:</strong> セキュリティ（不正利用調査など）、法令遵守、またはユーザーの明示的同意（開始したカスタマーサポートなど）が必要な場合を除き、当社はGoogleデータを人間が読むことはしません。</p>
 
-      <h3>2.4 利用・デバイスデータ</h3>
+      <h3>2.5 利用・デバイスデータ</h3>
       <ul>
         <li><strong>vica</strong>は、更新確認のためプラットフォーム・CPUアーキテクチャ・バージョンをvica.torylabs.devに送ります。プラン使用量を表示するため、各エージェントCLIがローカルに保管したサインイントークンを読み取り、そのエージェント提供元（Anthropic、OpenAI、Google、xAI、Metaなど）にのみ送信します。トークンはサーバーに保存されません。</li>
         <li><strong>voin</strong>は音声・文字起こしをローカルで処理します。第三者サービスを有効にしない限り、音声・文字起こしデータは当社に送られません。有効にした場合、その提供元の規約が適用されます。</li>
         <li>サービスの維持・改善のため、IPアドレス、ブラウザ種別、OS、エラーログなどの技術情報を収集することがあります。</li>
       </ul>
 
-      <h3>2.5 Cookie</h3>
+      <h3>2.6 Cookie</h3>
       <p>当社ウェブサイトはCookieを使いません。認証サービス（Firebase）はサインイン機能に必要なセッションCookieを使うことがあります。</p>
 
       <h2>3. 情報の利用方法</h2>
@@ -216,7 +220,7 @@ const body: Record<Lang, React.ReactNode> = {
       <ul>
         <li>製品・サービスの提供と運営</li>
         <li>本人確認とセッション管理</li>
-        <li>リクエストされた操作（Drive、Calendar、YouTubeデータの表示、ユーザーに代わる操作など）の実行</li>
+        <li>任意のユーザー設定統合を通じてリクエストされた操作（連携したGoogleサービスのデータを表示したり、ユーザーに代わって操作したりする）の実行</li>
         <li>サービス関連連絡の送信（サブスクリプションキー、更新情報など）</li>
         <li>セキュリティ確保、不正・悪用の防止</li>
         <li>法的義務の履行</li>
@@ -330,33 +334,35 @@ const body: Record<Lang, React.ReactNode> = {
       </ul>
       <p>로그인 세션 관리에는 Firebase Authentication을 사용합니다.</p>
 
-      <h3>2.3 Google 사용자 데이터</h3>
-      <p>저희 Google OAuth 앱(&quot;bymin&quot;, Tory Labs 운영)은 다음 Google API와 범위(scope)에 대한 접근을 요청합니다. <strong>모든 접근은 사용자가 명시적으로 요청한 기능을 제공하기 위한 목적으로만 사용됩니다.</strong> Google 데이터를 판매하거나, 광고 목적으로 공유하거나, 범용 AI/머신러닝 모델 학습에 사용하지 않습니다.</p>
+      <h3>2.3 Google 사용자 데이터 (bymin OAuth 앱)</h3>
+      <p>저희 Google OAuth 앱(&quot;bymin&quot;, Tory Labs 운영)은 <strong>계정 식별 및 로그인만을 목적으로</strong> 다음 범위(scope)에 대한 접근을 요청합니다:</p>
 
-      <p><strong>기본 신원 및 프로필 (openid, userinfo.email, userinfo.profile):</strong> 로그인 및 앱 내 이름 표시에 사용합니다.</p>
+      <p><strong>기본 신원 및 프로필 (openid, userinfo.email, userinfo.profile):</strong> 로그인, 앱 내 이름 및 프로필 사진 표시, 계정 식별에 사용합니다.</p>
 
-      <p><strong>Google Drive (drive.file):</strong> 저희 앱이 생성한 파일 또는 사용자가 파일 선택기를 통해 명시적으로 열거나 선택한 파일에만 접근합니다. Drive 전체에 대한 접근 권한은 없습니다. 파일 작업(문서 열기, 파일 저장 등)을 요청할 때만 사용합니다.</p>
+      <p>&quot;bymin&quot; 앱은 Gmail, Drive, Calendar, Sheets, Docs, YouTube 또는 기타 Google 서비스 데이터에 대한 접근을 요청하지 않습니다.</p>
 
-      <p><strong>Google Calendar (calendar):</strong> 캘린더 일정 보기 및 관리를 할 수 있습니다. 캘린더 기능(일정 보기, 이벤트 생성 등)을 요청할 때만 사용합니다.</p>
-
-      <p><strong>Google Sheets (spreadsheets) 및 Google Docs (documents):</strong> 소유하거나 접근 권한이 있는 스프레드시트 및 문서를 읽고 편집할 수 있습니다. 문서 또는 스프레드시트 작업을 요청할 때만 사용합니다.</p>
-
-      <p><strong>YouTube (youtube, youtube.upload):</strong> 동영상 업로드, 채널 관리, YouTube 콘텐츠와의 상호작용을 사용자 대신 수행할 수 있습니다. 동영상 업로드 또는 채널 관리 기능을 요청할 때만 사용합니다.</p>
-
-      <p><strong>YouTube Analytics (yt-analytics.readonly, yt-analytics-monetary.readonly):</strong> YouTube 채널의 분석 및 수익화 리포트를 볼 수 있습니다. 분석 기능을 요청할 때만 사용합니다. 분석 데이터는 저장하지 않습니다.</p>
+      <h3>2.4 선택적 사용자 구성 통합</h3>
+      <p>저희 제품은 <strong>사용자 본인이 생성하고 관리하는 Google Cloud OAuth 클라이언트</strong>를 사용하여 Google 서비스(예: Gmail, Google Drive, Google Calendar)를 선택적으로 연결할 수 있도록 합니다. 이러한 통합을 구성하는 경우:</p>
+      <ul>
+        <li><strong>사용자가 OAuth 앱 소유자입니다.</strong> 사용자가 본인의 Google Cloud Console에서 직접 OAuth 2.0 클라이언트 ID를 생성하고 저희 앱에 제공합니다. 저희는 해당 OAuth 클라이언트를 제어하거나 접근하지 않습니다.</li>
+        <li><strong>자격 증명은 암호화되어 저장됩니다.</strong> OAuth 토큰 및 자격 증명은 사용자별로 암호화되어 저장되며, 사용자 간에 공유되지 않습니다.</li>
+        <li><strong>요청한 기능에만 사용됩니다.</strong> 연결한 Google 서비스의 데이터는 명시적으로 요청한 특정 기능을 제공하기 위해서만 접근합니다(예: Gmail을 읽어 표시, 사용자가 여는 Drive 파일에 접근).</li>
+        <li><strong>판매 안함, 광고 사용 안함, AI 학습 안함.</strong> 데이터를 판매하거나, 광고 또는 크로스 컨텍스트 행동 광고에 사용하거나, 범용 AI 또는 머신러닝 모델 학습에 사용하지 않습니다.</li>
+        <li><strong>사용자가 취소를 제어합니다.</strong> {googlePermissions}에서 또는 저희 앱에서 통합을 삭제하여 언제든지 접근을 취소할 수 있습니다.</li>
+      </ul>
 
       <p className="font-semibold">Tory Labs가 Google API로부터 받은 정보의 사용 및 전송은 {googlePolicy}(제한적 사용 요건 포함)를 준수합니다.</p>
 
       <p><strong>사람의 접근 금지:</strong> 보안(악용 조사 등), 법적 준수, 또는 사용자의 명시적 동의(고객 지원 요청 등)가 필요한 경우를 제외하고, 사람이 직접 Google 데이터를 열람하지 않습니다.</p>
 
-      <h3>2.4 사용 및 기기 데이터</h3>
+      <h3>2.5 사용 및 기기 데이터</h3>
       <ul>
         <li><strong>vica</strong>는 업데이트 확인을 위해 플랫폼, CPU 아키텍처, 버전을 vica.torylabs.dev로 보냅니다. 요금제 사용량 표시를 위해 각 에이전트 CLI가 로컬 컴퓨터에 저장한 로그인 토큰을 읽어, 해당 에이전트 제공사(Anthropic, OpenAI, Google, xAI, Meta 등)로만 전송합니다. 토큰은 저희 서버에 저장되지 않습니다.</li>
         <li><strong>voin</strong>은 음성 및 문자 변환을 로컬에서 처리합니다. 제3자 서비스를 활성화하지 않는 한 음성 또는 문자 변환 데이터를 받지 않습니다. 활성화한 경우 해당 제공사의 약관이 적용됩니다.</li>
         <li>서비스 유지 및 개선을 위해 IP 주소, 브라우저 종류, 운영체제, 오류 로그 등의 기술 정보를 수집할 수 있습니다.</li>
       </ul>
 
-      <h3>2.5 쿠키</h3>
+      <h3>2.6 쿠키</h3>
       <p>저희 웹사이트는 쿠키를 사용하지 않습니다. 인증 서비스(Firebase)는 로그인 기능에 필요한 세션 쿠키를 사용할 수 있습니다.</p>
 
       <h2>3. 정보 사용 목적</h2>
@@ -364,7 +370,7 @@ const body: Record<Lang, React.ReactNode> = {
       <ul>
         <li>제품 및 서비스 제공 및 운영</li>
         <li>사용자 본인 확인 및 세션 관리</li>
-        <li>사용자가 요청한 작업 수행(Drive, Calendar, YouTube 데이터 표시 또는 사용자를 대신한 작업 수행 등)</li>
+        <li>선택적 사용자 구성 통합을 통해 요청한 작업 수행(연결한 Google 서비스의 데이터를 표시하거나 사용자를 대신하여 작업 수행)</li>
         <li>서비스 관련 통신 전송(구독 키, 업데이트 등)</li>
         <li>보안 보장 및 사기·악용 방지</li>
         <li>법적 의무 이행</li>
