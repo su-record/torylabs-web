@@ -1,11 +1,11 @@
 {
-  "version": "0.0.15",
-  "notes": "voin 0.0.15\n\n- 요약을 회의록 리포트로 씁니다. 회의에서 다룬 내용을 주제별로 묶고, \"누가 무슨 말을 했다\" 대신 논의된 내용과 정한 방향, 그 근거를 적습니다. 사람 이름은 할 일의 담당자에만 남습니다. 이미 정리한 기록은 '다시 정리하기'를 누르면 새 방식으로 다시 만들어집니다.\n- 요약의 하위 항목이 들여쓰기로 보이고 굵은 글씨가 제대로 보입니다. 전에는 항목이 한 줄로 나란히 보이고 \"**\"가 글자 그대로 보였습니다.\n- 정리된 전사는 요약 아래에 접어 둡니다. \"정리된 전사\"를 누르면 펼쳐집니다.\n- 정리된 전사에서도 화자 이름을 오른쪽 클릭해 화자를 바꿀 수 있습니다. 기록을 연 뒤 요약이 새로 만들어지면 화자 변경이 거절되던 문제도 고쳤습니다.\n- 참석자 탭의 화자 카드에 '삭제'가 생겼습니다. 몇 초짜리 잡음처럼 잘못 나뉜 화자의 발언을 받아쓰기 원문과 정리된 전사에서 지웁니다. 지운 발언은 되돌릴 수 없습니다. 다른 사람의 말이 잘못 나뉜 경우에는 이름 칸에 그 사람 이름을 넣으면 합쳐집니다.",
-  "pub_date": "2026-12-11T07:48:26.124Z",
+  "version": "0.0.16",
+  "notes": "voin 0.0.16\n\n- 녹음 중에는 상단 파형 옆에서 방금 한 말을 확인할 수 있습니다. 화상회의 상대방의 소리도 녹음하려면 ‘원격’을 켜세요.\n- 잘못 받아쓴 말을 드래그해 고치면 같은 녹음에서 반복되는 오탈자에도 반영됩니다. 용어집에는 자동으로 추가되지 않습니다.\n- 회의 제목과 요약, 정리된 전사, 원문에서 관련된 지난 회의를 찾습니다. 앞 회의를 정리하는 동안에도 다음 녹음을 시작할 수 있습니다.\n- 회의 처리는 이 Mac에서 시작합니다. 기존에 외부 모델을 연결한 경우에도 사용할 업체를 설정에서 직접 허용해 주세요. 기기에 교차 검증용 모델이 준비돼 있으면 녹음 후 오인식한 구간을 다시 확인합니다.\n- 짧은 잡음이 발언으로 남거나 한 사람의 말이 여러 화자로 나뉘는 문제를 줄였습니다. 한 화자에게 서로 다른 자기소개가 섞이면 이름 추천을 보류합니다.\n- Apple Intelligence로 요약할 때 원문과 대조해 결정 사항, 할 일과 기한을 정리합니다. 정정한 기한과 부정 표현을 더 정확하게 반영합니다.",
+  "pub_date": "2026-12-22T00:06:41.465Z",
   "platforms": {
     "darwin-aarch64": {
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRUkVid2l0N1o0RnBKeFIyOXd1c1dpeGxZek45WFRaSjRJNThjc0g2M2M2MmUxK0xwLzYvMFBEY2dySmQ2VzFWWDZHU1VEUWtvWG1jTDNPUnllc1V5QU5SNFFIRWxzSEFFPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2OTc1MzA2CWZpbGU6dm9pbi0wLjAuMTUtYTVhNmIxYzczZDgxLmFwcC50YXIuZ3oJdmVyc2lvbjowLjAuMTUKTkhCZEpndFFKRnF6VjJwNFFjUjMrSW9DaTkxTUI5NGJrZUM4NElxWkdQMHg3YWxUb0RWSzZBOFozbVlwczhnWDV6Ykl4VXNTSENNQUo0YWZ4S0JPRFE9PQo=",
-      "url": "https://github.com/su-record/voin-releases/releases/download/v0.0.15/voin-0.0.15-a5a6b1c73d81.app.tar.gz"
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRUkVid2l0N1o0Rm0yNENrZisxUjRiVTltaDBZR3FnaGc2dWp6SjFobEpEYWtOVWZkYWFtNmNibG9NeGpvcFBNbW1LTzM0anpKQmx2K3VaUktTTGtRWEQ1WjJYUnZyeWcwPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk3ODk4MDAxCWZpbGU6dm9pbi0wLjAuMTYtODkwOTlhNjQ0NzliLmFwcC50YXIuZ3oJdmVyc2lvbjowLjAuMTYKbFJyVTR3SzNjRFBHVUVqYTd6UEN6TlMyU09rZFdmQnR1MEw3OW9EZVE5YzEvOGhOOW1MUmVVUjBZdDNnWGs4aGJubWtEb29mcnp1WlhQNmtReUQvQ2c9PQo=",
+      "url": "https://github.com/su-record/voin-releases/releases/download/v0.0.16/voin-0.0.16-89099a64479b.app.tar.gz"
     }
   }
 }
