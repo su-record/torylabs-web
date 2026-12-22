@@ -103,7 +103,7 @@ def check_schema(doc, route, path, lang):
     nodes = {node['@id']: node for node in graph}
     assert len(nodes) == len(graph), route
     organization = nodes[ORIGIN + '/#organization']
-    assert organization['name'] == 'Tory Labs' and organization['email'] == 'su@torylabs.dev'
+    assert organization['name'] == 'Tory Labs' and organization['email'] == 'contact@torylabs.dev'
     assert 'address' not in organization and 'taxID' not in organization
     page = nodes[ORIGIN + route + '#webpage']
     assert page['inLanguage'] == lang and page['url'] == ORIGIN + route
@@ -126,6 +126,10 @@ def check_schema(doc, route, path, lang):
         # ondo has no download link until its first release.
         if path != '/ondo' or 'downloadUrl' in app:
             assert app['downloadUrl'] in doc.hrefs, route
+        if path == '/voin':
+            manifest = json.loads((OUT / 'voin-latest.json').read_text())
+            assert app['softwareVersion'] == manifest['version'], route
+            assert doc.hrefs.count(app['downloadUrl']) == 2, route
         assert not {'aggregateRating', 'review'} & app.keys()
         assert page['mainEntity']['@id'] == app['@id']
 

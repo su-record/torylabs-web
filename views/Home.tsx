@@ -28,7 +28,7 @@ const text = {
     products: "Products",
     list: [
       { name: "vica", href: "/vica", tag: "macOS · Free app", d: "A desktop app that hands your coding requests to the AI coding agents on your computer and sees them through.", features: ["Claude Code, Codex, Antigravity, Grok and Muse Code in one window", "Each role goes to the agent suited to it", "Sessions keep running after you close the window"] },
-      { name: "voin", href: "/voin", tag: "macOS · Free app", d: "Meeting notes and dictation that run on your PC.", features: ["Local live and post-recording transcription", "Both sides of Zoom and Teams calls", "Speaker separation and Markdown notes", "Windows · Coming soon"] },
+      { name: "voin", href: "/voin", tag: "macOS · Free app", d: "Transcribe on your Mac and review each speaker’s contributions and next steps.", features: ["Mic only or both sides of a call", "Meeting-specific corrections and search", "Speaker labels and Markdown notes", "Windows · Coming soon"] },
       { name: "vibe", href: "https://github.com/su-record/vibe", tag: "Developer tool · Open source", d: "A harness for Claude Code, Codex and ChatGPT desktop: you approve the scenarios, and the harness proves the work.", features: [] },
       { name: "AI Connect", href: "/ai-connect", tag: "Pickle mini-app · Public source", d: "A mini-app that connects your Pickle to Claude, ChatGPT, Grok Bot and Codex through a relay server you control.", features: ["Copy the install line, or hand the repository to your AI app", "Cloudflare Worker on the free plan, or your own Node / Docker server"] },
       { name: "Pic Style", href: "/pic-style", tag: "Pickle mini-app · Daily outfit", d: "A Pickle mini-app that puts together a full-body outfit for the day's weather and plans, from your face photo and your wardrobe, every morning.", features: ["One copied line installs it in your Pickle", "Refreshed at 05:55 with a one-line summary and the mini-app card"] },
@@ -54,7 +54,7 @@ const text = {
     products: "製品",
     list: [
       { name: "vica", href: "/vica", tag: "macOS · アプリ無料", d: "コーディングの依頼を、パソコンにあるAIコーディングエージェントに任せて最後までやり遂げるデスクトップアプリ。", features: ["Claude Code、Codex、Antigravity、Grok、Muse Codeをひとつのウィンドウで", "役割ごとに向いたエージェントへ", "ウィンドウを閉じてもセッションは動き続ける"] },
-      { name: "voin", href: "/voin", tag: "macOS · アプリ無料", d: "自分のPCで動く文字起こし・会議の記録アプリ。", features: ["リアルタイムと録音後の文字起こし", "Zoom・Teamsの双方の音声", "話者分離とMarkdown記録", "Windows · Coming soon"] },
+      { name: "voin", href: "/voin", tag: "macOS · アプリ無料", d: "Macで会議を文字に起こし、話者ごとの発言やタスクを整理します。", features: ["マイクのみ、または通話音声も録音", "会議ごとの誤変換修正と過去の会議の検索", "話者分離とMarkdown形式の議事録", "Windows · Coming soon"] },
       { name: "vibe", href: "https://github.com/su-record/vibe", tag: "開発ツール · オープンソース", d: "Claude Code、Codex、ChatGPTデスクトップ用のハーネス。シナリオを承認すれば、ハーネスが作業を検証します。", features: [] },
       { name: "AIコネクト", href: "/ai-connect", tag: "Pickleミニアプリ · ソース公開", d: "PickleとClaude・ChatGPT・Grok Bot・Codexを、自分で用意した中継サーバーでつなぐミニアプリ。", features: ["インストール用の一文をコピーするか、リポジトリをAIアプリに渡す", "Cloudflare Workerの無料プラン、または自分のNode・Dockerサーバー"] },
       { name: "Pic Style", href: "/pic-style", tag: "Pickleミニアプリ · 今日のコーデ", d: "顔写真と手持ちの服から、その日の天気と予定に合う全身コーデを毎朝作るPickleミニアプリ。", features: ["一文をコピーしてPickleに入れるだけ", "毎朝05:55に自動更新し、一行のまとめとカードで知らせる"] },
@@ -80,7 +80,7 @@ const text = {
     products: "제품",
     list: [
       { name: "vica", href: "/vica", tag: "macOS · 앱 무료", d: "코딩 요청을 내 컴퓨터의 AI 코딩 에이전트들에게 맡겨 끝까지 해내는 데스크톱 앱.", features: ["Claude Code, Codex, Antigravity, Grok, Muse Code를 한 창에서", "역할마다 맞는 에이전트에게", "창을 닫아도 세션은 계속 실행"] },
-      { name: "voin", href: "/voin", tag: "macOS · 앱 무료", d: "내 PC에서 회의와 생각을 받아쓰고 기록으로 남기는 앱.", features: ["실시간·녹음 후 로컬 받아쓰기", "Zoom·Teams 양쪽 목소리", "화자 구분과 Markdown 기록", "Windows · Coming soon"] },
+      { name: "voin", href: "/voin", tag: "macOS · 앱 무료", d: "Mac에서 회의를 받아쓰고 화자별 발언과 할 일을 정리합니다.", features: ["마이크만 녹음하거나 통화 소리 포함", "녹음별 오탈자 교정과 지난 회의 검색", "화자 구분과 Markdown 회의록", "Windows · Coming soon"] },
       { name: "vibe", href: "https://github.com/su-record/vibe", tag: "개발 도구 · 오픈소스", d: "Claude Code, Codex, ChatGPT 데스크톱용 하네스. 시나리오를 승인하면 하네스가 작업을 증명합니다.", features: [] },
       { name: "AI 커넥트", href: "/ai-connect", tag: "피클 미니앱 · 소스 공개", d: "피클과 Claude·ChatGPT·그록 봇·Codex를 내가 만든 중계 서버로 잇는 미니앱.", features: ["설치 문구를 복사하거나 저장소를 AI 앱에 넘기기", "Cloudflare Worker 무료 플랜 또는 내 Node·Docker 서버"] },
       { name: "Pic Style", href: "/pic-style", tag: "피클 미니앱 · 오늘의 코디", d: "내 얼굴과 옷장으로 오늘 날씨·일정에 맞춘 전신 코디를 매일 아침 만들어 주는 피클 미니앱.", features: ["설치 문구 한 번 복사로 피클에 설치", "매일 05:55 자동 갱신, 아침 한 줄 요약과 카드 알림"] },
