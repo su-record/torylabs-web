@@ -11,7 +11,7 @@ export const voinText = {
     features: [
       { t: "마이크와 통화 소리 선택하기", d: "상단 파형 옆에서 방금 한 말을 확인하세요. Zoom이나 Teams에서 상대방 목소리도 담으려면 ‘원격’을 켜세요. Mac에서 재생되는 소리가 함께 녹음됩니다." },
       { t: "이 회의에서만 오탈자 고치기", d: "잘못 받아쓴 말을 드래그해 ‘이 회의 전체’로 고치면 앞서 나온 같은 오탈자와 이후 발언에 반영됩니다. 용어 사전에는 추가되지 않습니다." },
-      { t: "내 폴더에 남는 회의록", d: "원문과 요약을 Markdown 파일로 저장합니다. 일반 폴더나 Obsidian 보관함을 고르고, 필요하면 녹음 파일도 함께 보관하세요." },
+      { t: "내 폴더에 남는 회의록", d: "일반 폴더나 Obsidian 보관함에 원문과 요약을 Markdown으로 저장합니다. 처음 설치하면 녹음 파일도 함께 보관합니다. 설정에서 보관을 끌 수 있습니다." },
       { t: "목소리로 화자 확인하기", d: "화자별로 발언을 모아 봅니다. 녹음 파일을 보관했다면 목소리를 다시 듣고 이름을 붙일 수 있습니다." },
       { t: "불확실한 구간 다시 확인하기", d: "‘로컬 교차 검증’을 켜고 추가 모델을 준비하세요. 녹음이 끝나면 voin이 불확실한 구간을 다른 모델로 다시 받아쓰고 두 결과를 비교합니다." },
       { t: "결정 사항과 할 일 정리하기", d: "요약에서 주요 내용과 결정 사항, 할 일, 남은 질문을 확인하세요. 앞 회의를 정리하는 동안에도 다음 녹음을 시작할 수 있습니다." },
@@ -53,7 +53,7 @@ export const voinText = {
     features: [
       { t: "Record your mic or both sides of a call", d: "Follow the live transcript beside the waveform. Turn on Remote to capture audio playing on your Mac, including the other side of a Zoom or Teams call." },
       { t: "Fix a term for this meeting", d: "Select an error and choose Entire meeting. The correction applies to earlier matches and new speech in this recording. Your glossary stays unchanged." },
-      { t: "Keep your notes in your own folder", d: "Save transcripts and summaries as Markdown in a folder or Obsidian vault. You can keep the audio alongside them." },
+      { t: "Keep your notes in your own folder", d: "Save transcripts and summaries as Markdown in a folder or Obsidian vault. New installations keep the audio by default. You can turn this off in Settings." },
       { t: "Check who said what", d: "Review each speaker’s contributions. If you kept the recording, listen to voice samples before you add names." },
       { t: "Double-check uncertain passages", d: "With Local cross-check on and a second model installed, voin transcribes uncertain passages again after recording and compares the two results on your Mac." },
       { t: "Review decisions and tasks", d: "Find key points, decisions, tasks and open questions in the summary. Start your next recording while voin finishes the previous meeting." },
@@ -94,7 +94,7 @@ export const voinText = {
     features: [
       { t: "マイクと通話音声を選んで録音", d: "直前の発言が波形の横に表示されます。「リモート」をオンにすると、ZoomやTeamsの通話相手の声を含め、Macで再生される音も録音できます。" },
       { t: "この会議だけで誤変換を修正", d: "誤変換を選択し、範囲を「この会議全体」にして修正すると、同じ録音内の過去の誤変換にも、その後の発言にも反映されます。用語辞書には追加されません。" },
-      { t: "自分のフォルダに議事録を保存", d: "原文と要約をMarkdown形式で、指定したフォルダやObsidianの保管庫に保存します。音声ファイルも一緒に残せます。" },
+      { t: "自分のフォルダに議事録を保存", d: "原文と要約をMarkdown形式で、指定したフォルダやObsidianの保管庫に保存します。初期設定では音声ファイルも保存します。設定でオフにできます。" },
       { t: "声を聞いて話者を確認", d: "発言を話者ごとに確認できます。録音を保存しておけば、声を聞き直して名前を付けられます。" },
       { t: "聞き取りにくい箇所を照合", d: "「ローカルで照合」をオンにして追加モデルを用意すると、録音後に別のモデルが不確かな箇所を再度文字に起こし、Mac上で結果を照合します。" },
       { t: "決定事項とタスクを確認", d: "要約には要点、決定事項、タスク、未解決の質問がまとまります。前の会議を整理している間に次の録音を始められます。" },

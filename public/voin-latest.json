@@ -1,11 +1,11 @@
 {
-  "version": "0.0.19",
-  "notes": "voin 0.0.19\n\n- 녹음 중이나 녹음이 끝난 뒤 전사에서 발언을 우클릭해 메모와 파일을 붙일 수 있습니다. 메모를 입력하기 시작한 시각이 자동으로 찍히고, 회의 정리에 반영할 시각을 바꿀 수 있습니다.\n- ‘이번 녹음에서 스크린샷 제안’을 켜면 새로 찍은 화면을 미리 볼 수 있습니다. 직접 ‘첨부’를 눌러야 회의에 저장됩니다. 회의를 정리할 때 요약 모델이 회의 메모와 첨부 파일에서 읽은 글을 참고합니다.\n- 녹음 중 새 화자가 맨 앞에 나타납니다. 화자 목록을 좌우로 넘겨 보세요. 녹음이 끝난 뒤에도 원문에서 구절을 선택해 화자를 바꾸거나 새로 추가할 수 있습니다.\n- 저장한 기록을 보면서 지난 회의의 제목과 내용을 검색할 수 있습니다. 현재 열어 둔 회의는 검색 결과에서 제외합니다.\n- 회의 상세 화면의 ‘기록 작업 더 보기’에서 회의록, 원문, 보관한 녹음, 메모와 첨부 파일을 함께 휴지통으로 옮길 수 있습니다. 기록 목록의 휴지통에서 복원할 수 있습니다.\n- 상단 막대를 더블클릭하면 창이 화면에 맞게 커집니다. 다시 더블클릭하면 원래 위치와 크기로 돌아옵니다. 초록색 버튼의 기호도 창 크기에 따라 바뀝니다.",
-  "pub_date": "2026-12-24T00:04:18.573Z",
+  "version": "0.0.20",
+  "notes": "voin 0.0.20\n\n- 처음 설치하면 회의를 정리한 뒤에도 음성 파일을 기록 옆 ‘첨부’ 폴더에 보관합니다. 기존에 ‘음성 파일도 보관’을 꺼 두셨다면 그 선택을 유지합니다.\n- 앱을 켜 두어도 24시간마다 새 버전을 확인합니다. 녹음이나 정리 중에는 자동 알림을 미룹니다.\n- 0.0.20부터 설치를 승인하면 본 앱이 닫히고 별도 창에서 다운로드 진행률과 서명 확인, 설치 단계를 보여 줍니다. 설치가 끝나면 voin이 자동으로 다시 열리고 새 버전을 알려 줍니다.\n- 이전 버전에서 0.0.20으로 올릴 때는 기존 업데이트 화면을 사용합니다. 새 진행 창은 0.0.20에서 다음 버전으로 업데이트할 때부터 보입니다.",
+  "pub_date": "2026-12-24T05:29:18.512Z",
   "platforms": {
     "darwin-aarch64": {
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRUkVid2l0N1o0RmlESUpzRE1QSmFEUHFqMVh1SWpKVVRuSEFXNFF3RlpWK280Z08zWGpndVhRcSt4RVY3RE9uTWsxUGdZTTdmK3dQdFQ4WWlRV21sOWdmNitqRnpMYndvPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk4MDcwNjU4CWZpbGU6dm9pbi0wLjAuMTktYjk4ZTNkODI5ZTRmLmFwcC50YXIuZ3oJdmVyc2lvbjowLjAuMTkKZWtoN0lnM0tmb3ljK0pQREpJbStac3pNNWQ2ZmFXdWUwWjAxSEZFK2ZzcFJJYTJpTlNkQnlKK3l4ZUNudmVia0N6QmFvYXZQaHN1c2dSR1gvcytsRFE9PQo=",
-      "url": "https://github.com/su-record/voin-releases/releases/download/v0.0.19/voin-0.0.19-b98e3d829e4f.app.tar.gz"
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRUkVid2l0N1o0Rm5wV2UzRTN6S21wdE9yeWdYcnNFVktwYUxoYWtxbjBPUDE5b1ZrakEza0FYWkJFTkNPR1hXUk9JU1R2QmRRWURpQVFpTEdtdjZZUThTVmNYeVVPaEF3PQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk4MDkwMTU4CWZpbGU6dm9pbi0wLjAuMjAtNDYxNmRmOWExOTg5LmFwcC50YXIuZ3oJdmVyc2lvbjowLjAuMjAKb2xvelRMZVAyZWdDUTh2UUhzbmJTZVlYMzFnaW85R01wd0FiNUVxNkcrRytqYTdmZWI4bjNLNm41NFRrSG9vdXlibU1EeXdFRnVJcWZ3Q3VjYlBFQUE9PQo=",
+      "url": "https://github.com/su-record/voin-releases/releases/download/v0.0.20/voin-0.0.20-4616df9a1989.app.tar.gz"
     }
   }
 }
