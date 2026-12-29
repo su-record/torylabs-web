@@ -1,11 +1,11 @@
 {
-  "version": "0.0.20",
-  "notes": "voin 0.0.20\n\n- 처음 설치하면 회의를 정리한 뒤에도 음성 파일을 기록 옆 ‘첨부’ 폴더에 보관합니다. 기존에 ‘음성 파일도 보관’을 꺼 두셨다면 그 선택을 유지합니다.\n- 앱을 켜 두어도 24시간마다 새 버전을 확인합니다. 녹음이나 정리 중에는 자동 알림을 미룹니다.\n- 0.0.20부터 설치를 승인하면 본 앱이 닫히고 별도 창에서 다운로드 진행률과 서명 확인, 설치 단계를 보여 줍니다. 설치가 끝나면 voin이 자동으로 다시 열리고 새 버전을 알려 줍니다.\n- 이전 버전에서 0.0.20으로 올릴 때는 기존 업데이트 화면을 사용합니다. 새 진행 창은 0.0.20에서 다음 버전으로 업데이트할 때부터 보입니다.",
-  "pub_date": "2026-12-24T05:29:18.512Z",
+  "version": "0.1.1",
+  "notes": "voin 0.1.1\n\n- 원격 소리만 녹음할 수 있습니다. 위 막대의 ‘마이크’를 끄면 Mac에서 재생되는 소리만 담습니다. 녹음 중에도 마이크와 원격을 따로 켜고 끌 수 있습니다.\n- 화면을 새로 다듬었습니다. 위 막대가 얇아졌고, 버튼은 얇은 글자와 색으로 구분합니다. ‘회의’라고 부르던 것은 이제 ‘기록’이라고 부릅니다.\n- 설정을 처음 쓰는 순서대로 다시 배치했습니다. API 키는 설정 → AI 모델 → ‘모델 내려받기·로그인·API 키’에 있습니다. 넣어 둔 키와 설정은 그대로 유지됩니다.\n- 처음 설치할 때 Obsidian이 있으면 쓰던 보관함을 저장 위치로 정합니다. 이미 정한 저장 위치는 바꾸지 않습니다.\n- 녹음 중 USB로 연결한 iPhone에서 찍은 사진을 메모에 자동으로 붙일 수 있습니다.\n- 정리하는 동안 끝날 예상 시각을 보여 줍니다.\n- 메모 옆의 ‘관련된 지난 기록’은 설정에서 끌 수 있습니다.\n- 설정 → 휴대폰의 ‘iPhone 녹음 받기’는 iPhone용 voin이 있어야 쓸 수 있습니다. iPhone 앱은 아직 공개하지 않았습니다.",
+  "pub_date": "2026-12-29T09:57:37.686Z",
   "platforms": {
     "darwin-aarch64": {
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRUkVid2l0N1o0Rm5wV2UzRTN6S21wdE9yeWdYcnNFVktwYUxoYWtxbjBPUDE5b1ZrakEza0FYWkJFTkNPR1hXUk9JU1R2QmRRWURpQVFpTEdtdjZZUThTVmNYeVVPaEF3PQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk4MDkwMTU4CWZpbGU6dm9pbi0wLjAuMjAtNDYxNmRmOWExOTg5LmFwcC50YXIuZ3oJdmVyc2lvbjowLjAuMjAKb2xvelRMZVAyZWdDUTh2UUhzbmJTZVlYMzFnaW85R01wd0FiNUVxNkcrRytqYTdmZWI4bjNLNm41NFRrSG9vdXlibU1EeXdFRnVJcWZ3Q3VjYlBFQUE9PQo=",
-      "url": "https://github.com/su-record/voin-releases/releases/download/v0.0.20/voin-0.0.20-4616df9a1989.app.tar.gz"
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRUkVid2l0N1o0Rm54OHYxTnlBTHYrcFlnYXR6aHJ6eXVrSDZ1K0wyUENJbFVyUXlNZ05lNjBEejJkeWFNcE5vcmpLd1RlYlVFQytMV09nY2puUjRwNzVtOWJtb25hL2dnPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk4NTM4MjU3CWZpbGU6dm9pbi0wLjEuMS1lZjUzNzEzNTVlNjcuYXBwLnRhci5negl2ZXJzaW9uOjAuMS4xCkQ0WWpzN2ZjYjdvWHBDZktlY3RJQWZvYk9ubXZxV3JRRWpxekpaRWprdGlaTktTcUx1Z2hELzUzejJWRTJYWHlKMHJKOVE4NEFoQlhOVjM1MWpIeERnPT0K",
+      "url": "https://github.com/su-record/voin-releases/releases/download/v0.1.1/voin-0.1.1-ef5371355e67.app.tar.gz"
     }
   }
 }
